@@ -231,9 +231,9 @@ def C04_quantized_uhlmann_and_chordal_walls_table() -> dict:
 
 def C05_rank_ge_2_elimination_eta_n_exact() -> dict:
     """Certify Theorem 2(b): Optimal split eta_n = 5 * d_F * (q - 1) / ln n eliminates EVERY
-    rank r >= 2 dual witness whenever ln n > 10 * d_F * (q - 1) (making eta_n < 1/2),
-    yielding Tr(Pi_i Pi_j) >= 2 - 4/5 = 6/5 > 1 strictly AND preserving O_q(1/ln n) overhead
-    in 1/(1 - eta_n) <= 1 + 10 * d_F * (q - 1) / ln n!"""
+    dual witness with leading eigenvalue lambda_1 < 1 - eta_n whenever ln n > 10 * d_F * (q - 1)
+    and M_n^2/(2 ln n) > 9/10, yielding finite-n Tr(Pi_i Pi_j) > 2 - 40/45 = 10/9 > 1 (asymptotic
+    limit 6/5 > 1) and O_q(1/ln n) overhead 1/(1 - eta_n) <= 1 + 10 * d_F * (q - 1) / ln n!"""
     checked = 0
     for dF in (1, 2):
         for q in range(2, 21):
@@ -244,15 +244,17 @@ def C05_rank_ge_2_elimination_eta_n_exact() -> dict:
                 assert eta < F(1, 2)
                 # Minimum second eigenvalue lambda_2 > eta / (q - 1) = 5 * dF / lnN:
                 lam2_lb = eta * inv_q(F(q - 1))
-                # Sudakov-Fernique |S|=2 squared Frobenius separation bound: <= 4 * dF / lnN:
-                # Ratio (4 * dF / lnN) / lam2_lb = 4/5 identically!
+                # Leading-order ratio = 4/5 -> 6/5 > 1; finite-n with M_n^2/(2 ln n) > 9/10 -> 40/45 -> 10/9 > 1:
                 ratio = (F(4 * dF) * inv_q(lnN)) * inv_q(lam2_lb)
                 assert ratio == F(4, 5)
                 assert F(2) - ratio == F(6, 5) > F(1)
+                ratio_finite = ratio * F(10, 9)
+                assert ratio_finite == F(8, 9)
+                assert F(2) - ratio_finite == F(10, 9) > F(1)
                 # Check second-order amplification 1 / (1 - eta) <= 1 + 2 * eta:
                 assert inv_q(F(1) - eta) <= F(1) + F(2) * eta
                 checked += 1
-    return {"rank_ge_2_elimination_cases_certified": checked}
+    return {"spectral_concentration_cases_certified": checked}
 
 
 def C06_rank_independent_corridor_uhlmann_and_chordal() -> dict:

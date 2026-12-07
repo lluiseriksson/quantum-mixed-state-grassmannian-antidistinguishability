@@ -114,32 +114,34 @@ def make_fig2() -> None:
         ax1.plot(ln_n, lb, "-", color=col, lw=2.0, label=rf"$q = {q}$ ($\eta = 0.25$, $\mathbb{{C}}$)")
 
     ax1.axhline(1.0, color="#111827", ls="--", lw=1.5, label=r"Uhlmann/Chordal wall $\mathrm{Tr}(\Pi_i\Pi_j) = 1$")
-    ax1.axhline(1.2, color="#059669", ls=":", lw=1.4, label=r"Optimal $\eta_n = \frac{5 d_{\mathbb{F}}(q-1)}{\ln n}$ floor ($6/5 = 1.2$)")
+    ax1.axhline(10.0 / 9.0, color="#0d9488", ls="-.", lw=1.4, label=r"Finite-$n$ proved floor $10/9 \approx 1.11$ ($M_n^2/(2\ln n) > 0.9$)")
+    ax1.axhline(1.2, color="#059669", ls=":", lw=1.4, label=r"Asymptotic $\eta_n$ limit $6/5 = 1.2$ ($M_n^2/(2\ln n) \to 1$)")
     ax1.axhspan(1.0, 2.05, color="#10b981", alpha=0.08)
 
     ax1.annotate(
-        r"Forbidden $r \geq 2$ zone" + "\n" + r"($\mathrm{Tr}(\Pi_i\Pi_j) > 1 \Rightarrow F > 1/q$)",
+        r"Forbidden $\lambda_1 < 1 - \eta$ zone" + "\n" + r"($\mathrm{Tr}(\Pi_i\Pi_j) > 1 \Rightarrow F > 1/q$)",
         xy=(45, 1.35), xytext=(15, 1.56),
-        fontsize=8.0, color="#065f46", fontweight="bold",
+        fontsize=7.9, color="#065f46", fontweight="bold",
         bbox=dict(boxstyle="round,pad=0.25", fc="#ecfdf5", ec="#059669", alpha=0.95),
     )
 
-    ax1.set_title(r"(a) Universal Rank-$r \geq 2$ Elimination (Theorems 1 and 2)")
+    ax1.set_title(r"(a) Spectral Concentration: Eliminating $\lambda_1 < 1 - \eta$ (Thms 1–2)")
     ax1.set_xlabel(r"Ensemble log-scale $\ln n$")
-    ax1.set_ylabel(r"Guaranteed overlap $\mathrm{Tr}(\Pi_{V_i}\Pi_{V_j})$ for $r \geq 2$")
+    ax1.set_ylabel(r"Leading-order overlap bound $\mathrm{Tr}(\Pi_{V_i}\Pi_{V_j})$")
     ax1.set_xlim(10, 180)
     ax1.set_ylim(-0.2, 2.05)
-    ax1.legend(loc="lower right", frameon=True, framealpha=0.95, fontsize=7.6)
+    ax1.legend(loc="lower right", frameon=True, framealpha=0.95, fontsize=6.9)
 
     # Panel (b): Empirical Stiefel lifting amplification of 1 - s_max vs rank q
     rng = np.random.default_rng(202613)
     D = 60
+    gamma = 1e-3
     qs = np.arange(1, 9)
     emp_R = []
     emp_C = []
-    b2_curve = qs / (qs + D)
+    b2_curve = (qs * (1.0 - gamma)) / (qs * (1.0 - gamma) + D)
     for q in qs:
-        b = math.sqrt(q / (q + D))
+        b = math.sqrt((q * (1.0 - gamma)) / (q * (1.0 - gamma) + D))
         a = math.sqrt(1.0 - b * b)
         # Sample 18 random Stiefel frames and compute min(1 - s_max)
         for field, lst in [("R", emp_R), ("C", emp_C)]:
@@ -156,7 +158,7 @@ def make_fig2() -> None:
                         max_s = sv
             lst.append(1.0 - max_s)
 
-    ax2.plot(qs, b2_curve, "k--", lw=1.6, label=r"Contraction ceiling $b^2 = \frac{q}{q+D}$ ($D = 60$)")
+    ax2.plot(qs, b2_curve, "k--", lw=1.6, label=r"Contraction $b^2 = \frac{q(1-\gamma)}{q(1-\gamma)+D}$ ($D=60, \gamma=10^{-3}$)")
     ax2.plot(qs, emp_C, "D-", color="#2563eb", lw=2.1, ms=5.0, label=r"Haar Stiefel $\mathrm{St}(q, \mathbb{C}^{60})$ ($n=18$)")
     ax2.plot(qs, emp_R, "s-", color="#059669", lw=2.1, ms=5.0, label=r"Haar Stiefel $\mathrm{St}(q, \mathbb{R}^{60})$ ($n=18$)")
 
@@ -198,11 +200,11 @@ def make_fig3() -> None:
     ax1.plot(a_lo, a_lo, "k-", lw=2.0, label=r"Wall: $\alpha$ on $(0, \frac{1}{2}]$, $1$ on $(\frac{1}{2}, 1]$")
     ax1.plot(a_hi, wall_hi, "k-", lw=2.0)
     ax1.plot([0.5, 0.5], [0.5, 1.0], "k:", lw=1.2)
-    ax1.plot(a_lo, ub_lo, "--", color="#2563eb", lw=1.6, label=r"Upper ceiling ($n=10^6$, $L^{\mathbb{C}}(1)/\ln n$)")
+    ax1.plot(a_lo, ub_lo, "--", color="#2563eb", lw=1.6, label=r"Leading upper ($L^{\mathbb{C}}(1)/\ln n$ at $n=10^6$)")
     ax1.plot(a_hi, ub_hi, "--", color="#2563eb", lw=1.6)
-    ax1.plot(a_lo, lb_lo, "-.", color="#059669", lw=1.6, label=r"Lower guarantee ($n=10^6$, $1/\ln n$)")
+    ax1.plot(a_lo, lb_lo, "-.", color="#059669", lw=1.6, label=r"Leading lower ($1/\ln n$ at $n=10^6$)")
     ax1.plot(a_hi, lb_hi, "-.", color="#059669", lw=1.6)
-    ax1.fill_between(a_lo, lb_lo, ub_lo, color="#10b981", alpha=0.20, label=r"Certified $\Theta(1/\ln n)$ corridor")
+    ax1.fill_between(a_lo, lb_lo, ub_lo, color="#10b981", alpha=0.20, label=r"Leading-order asymptotic corridor")
     ax1.fill_between(a_hi, lb_hi, ub_hi, color="#10b981", alpha=0.20)
 
     # Mark quantized uniform ranks alpha = 1/q and open circle at (0.5, 1.0)
@@ -234,16 +236,16 @@ def make_fig3() -> None:
         ax2.plot(n_valid, w_bound, f"{mk}-", color=col, lw=1.9, ms=4.2, label=rf"$k = {k}$ ($d \leq {k}q$, limit $1/\sqrt{{{k}}}$)")
 
     ax2.annotate(
-        r"Independent of rank $q$!" + "\n" + r"$\sqrt{\frac{n-k}{k(n-1)}} \to \frac{1}{\sqrt{k}}$",
-        xy=(14, math.sqrt(12 / 26)), xytext=(11.5, 0.78),
+        r"Universal lower floor (rank-free!):" + "\n" + r"$c_{\mathrm{HS,opt}} \geq \sqrt{\frac{n-k}{k(n-1)}}$ ($d \leq qk$)",
+        xy=(14, math.sqrt(12 / 26)), xytext=(10.2, 0.77),
         arrowprops=dict(arrowstyle="->", color="#1e3a8a", lw=1.2),
-        fontsize=8.1, color="#1e3a8a", fontweight="bold",
+        fontsize=7.9, color="#1e3a8a", fontweight="bold",
         bbox=dict(boxstyle="round,pad=0.25", fc="#eff6ff", ec="#2563eb", alpha=0.95),
     )
 
-    ax2.set_title(r"(b) Full-Spark Grassmannian Collapse ($d \leq qk$, Theorem 4c)")
+    ax2.set_title(r"(b) Welch–Grassmannian Lower Floor ($d \leq qk$, Thm 4c)")
     ax2.set_xlabel(r"Number of subspaces $n$")
-    ax2.set_ylabel(r"Welch–Grassmannian ceiling $c_{\mathrm{HS,opt}}$")
+    ax2.set_ylabel(r"Welch–Grassmannian lower floor on $\max\, c_{\mathrm{HS}}$")
     ax2.set_xlim(1.5, 25.5)
     ax2.set_ylim(0.15, 1.08)
     ax2.legend(loc="lower right", frameon=True, framealpha=0.95, fontsize=7.8)

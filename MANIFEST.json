@@ -50,7 +50,7 @@
       "q1_to_q20_certified": 20
     },
     "C05_rank_ge_2_elimination_eta_n_exact": {
-      "rank_ge_2_elimination_cases_certified": 114
+      "spectral_concentration_cases_certified": 114
     },
     "C06_rank_independent_corridor_uhlmann_and_chordal": {
       "checked": 30,
@@ -126,5 +126,5 @@
     }
   },
   "suite": "quantum-mixed-state-grassmannian-antidistinguishability",
-  "verifier_sha256": "baa5130f8df84ce911bd9d24e3b6e932b085537e287ab512d38d52527643e35d"
+  "verifier_sha256": "90118886f0331abb68fdaf7eb0210756ed250847422264d9a541029c19c5b865"
 }
