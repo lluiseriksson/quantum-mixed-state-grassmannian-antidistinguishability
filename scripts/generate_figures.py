@@ -19,6 +19,7 @@ FIG_DIR.mkdir(parents=True, exist_ok=True)
 
 plt.rcParams.update({
     "font.family": "serif",
+    "mathtext.fontset": "stix",
     "font.size": 9.5,
     "axes.titlesize": 10.2,
     "axes.labelsize": 9.5,
@@ -134,7 +135,7 @@ def make_fig2() -> None:
 
     # Panel (b): Empirical Stiefel lifting amplification of 1 - s_max vs rank q
     rng = np.random.default_rng(202613)
-    D = 60
+    D = 120
     gamma = 1e-3
     qs = np.arange(1, 9)
     emp_R = []
@@ -158,13 +159,13 @@ def make_fig2() -> None:
                         max_s = sv
             lst.append(1.0 - max_s)
 
-    ax2.plot(qs, b2_curve, "k--", lw=1.6, label=r"Contraction $b^2 = \frac{q(1-\gamma)}{q(1-\gamma)+D}$ ($D=60, \gamma=10^{-3}$)")
-    ax2.plot(qs, emp_C, "D-", color="#2563eb", lw=2.1, ms=5.0, label=r"Haar Stiefel $\mathrm{St}(q, \mathbb{C}^{60})$ ($n=18$)")
-    ax2.plot(qs, emp_R, "s-", color="#059669", lw=2.1, ms=5.0, label=r"Haar Stiefel $\mathrm{St}(q, \mathbb{R}^{60})$ ($n=18$)")
+    ax2.plot(qs, b2_curve, "k--", lw=1.6, label=r"Contraction $b^2 = \frac{q(1-\gamma)}{q(1-\gamma)+D}$ ($D=120, \gamma=10^{-3}$)")
+    ax2.plot(qs, emp_C, "D-", color="#2563eb", lw=2.1, ms=5.0, label=r"Haar Stiefel $\mathrm{St}(q, \mathbb{C}^{120})$ ($n=18$)")
+    ax2.plot(qs, emp_R, "s-", color="#059669", lw=2.1, ms=5.0, label=r"Haar Stiefel $\mathrm{St}(q, \mathbb{R}^{120})$ ($n=18$)")
 
     ax2.annotate(
         r"Linear-in-$q$ growth of" + "\n" + r"spectral gap $1 - s_{\max}$!",
-        xy=(6, emp_C[5]), xytext=(1.5, 0.088),
+        xy=(6, emp_C[5]), xytext=(1.5, 0.048),
         arrowprops=dict(arrowstyle="->", color="#1d4ed8", lw=1.2),
         fontsize=8.1, color="#1e3a8a", fontweight="bold",
         bbox=dict(boxstyle="round,pad=0.25", fc="#eff6ff", ec="#2563eb", alpha=0.95),
@@ -174,7 +175,7 @@ def make_fig2() -> None:
     ax2.set_xlabel(r"Subspace rank $q$")
     ax2.set_ylabel(r"Realized spectral gap $1 - \max_{i\neq j} s_{\max}(V_i, V_j)$")
     ax2.set_xlim(0.6, 8.4)
-    ax2.set_ylim(0.0, 0.13)
+    ax2.set_ylim(0.0, 0.072)
     ax2.set_xticks(qs)
     ax2.legend(loc="upper left", frameon=True, framealpha=0.95, fontsize=7.8)
 
@@ -200,9 +201,9 @@ def make_fig3() -> None:
     ax1.plot(a_lo, a_lo, "k-", lw=2.0, label=r"Wall: $\alpha$ on $(0, \frac{1}{2}]$, $1$ on $(\frac{1}{2}, 1]$")
     ax1.plot(a_hi, wall_hi, "k-", lw=2.0)
     ax1.plot([0.5, 0.5], [0.5, 1.0], "k:", lw=1.2)
-    ax1.plot(a_lo, ub_lo, "--", color="#2563eb", lw=1.6, label=r"Leading upper ($L^{\mathbb{C}}(1)/\ln n$ at $n=10^6$)")
+    ax1.plot(a_lo, ub_lo, "--", color="#2563eb", lw=1.6, label=r"Leading upper $\alpha(1 - L^{\mathbb{C}}(1)/\ln n)$ ($n=10^6$)")
     ax1.plot(a_hi, ub_hi, "--", color="#2563eb", lw=1.6)
-    ax1.plot(a_lo, lb_lo, "-.", color="#059669", lw=1.6, label=r"Leading lower ($1/\ln n$ at $n=10^6$)")
+    ax1.plot(a_lo, lb_lo, "-.", color="#059669", lw=1.6, label=r"Leading lower $\alpha(1 - 1/\ln n)$ ($n=10^6$)")
     ax1.plot(a_hi, lb_hi, "-.", color="#059669", lw=1.6)
     ax1.fill_between(a_lo, lb_lo, ub_lo, color="#10b981", alpha=0.20, label=r"Leading-order asymptotic corridor")
     ax1.fill_between(a_hi, lb_hi, ub_hi, color="#10b981", alpha=0.20)
