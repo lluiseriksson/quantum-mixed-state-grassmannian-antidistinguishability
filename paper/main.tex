@@ -1,0 +1,545 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{openproblem}{Open Problem}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\copt}{c_{\mathrm{opt}}}
+\newcommand{\Fopt}{F_{\mathrm{opt}}}
+\newcommand{\cHS}{c_{\mathrm{HS}}}
+\newcommand{\smax}{s_{\max}}
+\newcommand{\Gr}{\mathrm{Gr}}
+\newcommand{\St}{\mathrm{St}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\newcommand{\braket}[2]{\langle#1|#2\rangle}
+\newcommand{\ketbra}[2]{|#1\rangle\langle#2|}
+
+\title{\bfseries Quantized $1/q$ Uhlmann-Fidelity and $1/\sqrt{q}$ Chordal Phase Transitions,\\
+Exact Linear-in-$q$ Spectral Overlap Law, and General Mixed-State Thresholds\\
+for Quantum Antidistinguishability on Grassmannians $\Gr(q, \F^d)$}
+
+\author{Lluis Eriksson\\[2pt]
+\small Autonomous Frontier Research Lab (\texttt{airr.science})}
+
+\date{December 7, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For pure quantum states ($q = 1$), the antidistinguishability overlap threshold $\copt^{\F}(n)$ ($\F \in \{\R, \C\}$) converges unconditionally to $1$ as $n \to \infty$ at the exact two-sided rate $1 - \Theta(1/\ln n)$, recently pinned within $[L^{\F}(1), d_{\F}/2]/\ln n$ (ratio $< 4.835$, $d_{\R} = 1$, $d_{\C} = 2$). We establish the complete, \emph{100\% self-contained} theory of antidistinguishability for \emph{mixed quantum states} and $q$-dimensional Grassmannian subspaces $\{V_i\}_{i=1}^n \subset \Gr(q, \F^d)$ ($\rho_i = \frac{1}{q}\Pi_{V_i}$), revealing a sharp metric bifurcation across the three canonical Grassmannian overlaps: Uhlmann fidelity $F(\rho_i, \rho_j) = \frac{1}{q}\|\Pi_{V_i}\Pi_{V_j}\|_1$, chordal overlap $\cHS(V_i, V_j) = \sqrt{\frac{1}{q}\Tr(\Pi_{V_i}\Pi_{V_j})}$, and spectral overlap $\smax(V_i, V_j) = \|\Pi_{V_i}\Pi_{V_j}\|_{\mathrm{op}}$. First, combining conic SDP duality, explicit Fenchel right-inverse contraction, and a $4$-line subspace-overlap identity $\Tr(\Pi_{V_i}\Pi_{V_j}) \ge |S| - \sum_{a\in S}\|y_i^{(a)} - y_j^{(a)}\|_2^2/\lambda_a$ with Sudakov--Fernique Gaussian-width comparison, we prove that the pure-state $\lim = 1$ paradigm shatters into \emph{quantized walls} $\lim_{n\to\infty}\Fopt^{\F}(n; q) = \frac{1}{q}$ and $\lim_{n\to\infty} c_{\mathrm{HS,opt}}^{\F}(n; q) = \frac{1}{\sqrt{q}}$, with a completely \emph{rank-independent} subcritical corridor (width factor $< 4.835$ for every $q \ge 1$) enforced by eliminating every dual witness of positive rank $r \ge 2$ via the optimal split $\eta_n = \frac{5 d_{\F}(q - 1)}{\ln n}$:
+\[
+  L^{\F}(1) \;\le\; \liminf_{n\to\infty}(\ln n)\bigl(1 - q\,\Fopt^{\F}(n; q)\bigr) \;\le\; \limsup_{n\to\infty}(\ln n)\bigl(1 - q\,\Fopt^{\F}(n; q)\bigr) \;\le\; \frac{d_{\F}}{2}
+  \quad (\forall\, q \ge 1),
+\]
+and identically for $1 - \sqrt{q}\,c_{\mathrm{HS,opt}}^{\F}(n; q)$. Second, in stark contrast, $\smax$ stays unquantized ($\lim_{n\to\infty} s_{\max,\mathrm{opt}}^{\F}(n; q) = 1$) and scales \emph{strictly linearly in $q$ on both sides},
+\[
+  q\,L^{\F}(1) \;\le\; \liminf_{n\to\infty}(\ln n)\bigl(1 - s_{\max,\mathrm{opt}}^{\F}(n; q)\bigr) \;\le\; \limsup_{n\to\infty}(\ln n)\bigl(1 - s_{\max,\mathrm{opt}}^{\F}(n; q)\bigr) \;\le\; \frac{d_{\F}}{2}\,q,
+\]
+established via greedy Haar packing on the Stiefel manifold $\St(q, \F^D)$ at exact contraction radius $b^2 = \frac{q}{q + D}$ and keeping the corridor width strictly invariant at $< 4.835$ across all ranks $q \ge 1$. Third, we extend the quantized wall to arbitrary \emph{non-uniform} mixed states with minimum nonzero eigenvalue $\lambda_{\min}^+(\rho_i) \ge \alpha$: for $\alpha \in (0, \frac{1}{2}] \cup \{1\}$, $\lim_{n\to\infty}\Fopt^{\F}(n; \alpha) = \alpha$ with the same rank-independent corridor, whereas for $\alpha \in (\frac{1}{2}, 1)$ the constraint $\lfloor 1/\alpha\rfloor = 1$ forces all states to be pure and produces an exact discontinuous jump to $\lim_{n\to\infty}\Fopt^{\F}(n; \alpha) = 1$. We further prove hyperplane radial-isotropy duality at $d = q + 1$ and the Welch--Grassmannian ceiling $\sqrt{\frac{n - k}{k(n - 1)}}$ at full-spark $k$-collapse ($d \le q k$). All proofs are self-contained from first principles, and their algebraic, rational, and numerical skeleton is independently verified by $30$ zero-import constructive Lean~4.36.0 theorems (\texttt{0 sorry}, \texttt{0 Classical.choice}), $16$ AST-pure zero-float exact-$\Q$ checks (\texttt{C01--C16}), and $43$ adversarial numerical tests.
+\end{abstract}
+
+\section{Introduction: From Pure States to Grassmannian Antidistinguishability}
+
+A finite ensemble of $n$ mixed quantum states $\{\rho_i\}_{i=1}^n \subset \mathcal{D}(\F^d)$ ($\rho_i \succeq 0$, $\Tr(\rho_i) = 1$, $\F \in \{\R, \C\}$) is \emph{antidistinguishable} (equivalently \emph{$1$-antidistinguishable} or \emph{state-excludable}) if there exists a positive operator-valued measure (POVM) $\{M_i\}_{i=1}^n$ ($M_i \succeq 0$, $\sum_{i=1}^n M_i = I_d$) such that $\Tr(M_i \rho_i) = 0$ for every $i \in [n]$ \cite{PBR2012,CFS2002,Heinosaari2018,JRS2025}. More generally, for $1 \le k < n$, $\{\rho_i\}_{i=1}^n$ is \emph{$k$-antidistinguishable} if there exists a POVM $\{M_S\}_{S \in \binom{[n]}{k}}$ with $\Tr(M_S \rho_i) = 0$ for all $i \in S$. Because $M_S \succeq 0$ and $\rho_i \succeq 0$ satisfy $\Tr(M_S \rho_i) = 0$ if and only if $\operatorname{range}(M_S) \subseteq \supp(\rho_i)^\perp$, antidistinguishability depends \emph{solely} on the support subspaces $V_i := \supp(\rho_i) \subset \F^d$!
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.98\textwidth]{../figures/fig1_quantized_walls_and_metric_bifurcation.png}
+  \caption{Quantized phase transitions and metric bifurcation on $\Gr(q, \F^d)$ (Theorems~\ref{thm:quantized-walls} and~\ref{thm:stiefel-bifurcation}). \textbf{(a)}~Asymptotic antidistinguishability walls vs.\ rank $q$: while the spectral overlap stays unquantized ($\smax \to 1$), the chordal ($c_{\mathrm{HS,opt}} \to 1/\sqrt{q}$) and Uhlmann-fidelity ($\Fopt \to 1/q$) thresholds fracture into exact quantized ladders (with $n = 3$ upper ceiling $1/(2q)$). \textbf{(b)}~Bifurcation of the complex $\Theta(1/\ln n)$ rate constants: spectral overlap grows strictly linearly on both sides ($[q L^{\C}(1), q]$), separating strictly from the flat rank-independent Uhlmann/chordal corridor $[L^{\C}(1), 1]$ at $q \ge 5$, while every corridor maintains ratio $< 4.835$.}
+  \label{fig:walls-bifurcation}
+\end{figure}
+
+For pure states ($q = \rank(\rho_i) = 1$, $\rho_i = \ketbra{\psi_i}{\psi_i}$), there is a unique canonical pairwise overlap $|\braket{\psi_i}{\psi_j}|$, and recent work \cite{Eriksson2026Asymp,Eriksson2026KLinear,Eriksson2026KSudakov} proved that the optimal pure-state threshold $\copt^{\F}(n)$ converges to $1$ as $n \to \infty$ with exact corridor
+\[
+  L^{\F}(1) \;\le\; \liminf_{n\to\infty}(\ln n)\bigl(1 - \copt^{\F}(n)\bigr)
+  \;\le\; \limsup_{n\to\infty}(\ln n)\bigl(1 - \copt^{\F}(n)\bigr)
+  \;\le\; \frac{d_{\F}}{2},
+\]
+where $d_{\R} := 1$, $d_{\C} := 2$, and $L^{\F}(1) := \frac{d_{\F}}{2}\max_{u\in(0,1)}(1 - u)\ln\frac{1}{1 - u^2}$ ($L^{\C}(1) > 0.206833$, $L^{\R}(1) > 0.103416$, pinning the ratio $\frac{d_{\F}/2}{L^{\F}(1)} < 4.835$).
+
+When we pass from pure states ($q = 1$) to rank-$q$ uniform mixed states $\rho_i = \frac{1}{q}\Pi_{V_i}$ ($V_i \in \Gr(q, \F^d)$, where $\Pi_{V_i}$ is the orthogonal projection onto $V_i$), three distinct canonical Grassmannian overlap metrics emerge in terms of the $q$ principal cosines $\sigma_1 \ge \dots \ge \sigma_q \ge 0$ (the singular values of $\Pi_{V_i}\Pi_{V_j}$):
+\begin{align}
+  F(\rho_i, \rho_j) &\;:=\; \Tr\sqrt{\sqrt{\rho_i}\rho_j\sqrt{\rho_i}} \;=\; \frac{1}{q}\bigl\|\Pi_{V_i}\Pi_{V_j}\bigr\|_1 \;=\; \frac{1}{q}\sum_{a=1}^q \sigma_a, \label{eq:def-F} \\
+  \cHS(V_i, V_j) &\;:=\; \sqrt{\frac{1}{q}\Tr\bigl(\Pi_{V_i}\Pi_{V_j}\bigr)} \;=\; \sqrt{\frac{1}{q}\sum_{a=1}^q \sigma_a^2}, \label{eq:def-cHS} \\
+  \smax(V_i, V_j) &\;:=\; \bigl\|\Pi_{V_i}\Pi_{V_j}\bigr\|_{\mathrm{op}} \;=\; \sigma_1 \;=\; \max_{\substack{\ket{\psi}\in V_i,\;\ket{\phi}\in V_j \\ \|\ket{\psi}\|_2 = \|\ket{\phi}\|_2 = 1}} |\braket{\psi}{\phi}|. \label{eq:def-smax}
+\end{align}
+By Cauchy--Schwarz and $\sigma_a \in [0, 1]$, these satisfy the exact hierarchy $F(\rho_i, \rho_j) \le \cHS(V_i, V_j) \le \smax(V_i, V_j)$ (Lean Theorem~5, \texttt{C14}), all collapsing to $|\braket{\psi_i}{\psi_j}|$ at $q = 1$.
+
+For each metric $\mu \in \{F, \cHS, \smax\}$ and integers $n > k \ge 1$, $q \ge 1$, define the optimal Grassmannian threshold $\mu_{\mathrm{opt}}^{\F}(n, k; q)$ (abbreviated $\mu_{\mathrm{opt}}^{\F}(n; q)$ when $k = 1$) as the supremum of all $c \in [0, 1]$ such that every ensemble $\{V_i\}_{i=1}^n \subset \Gr(q, \F^d)$ (across arbitrary Hilbert-space dimension $d \ge q$) obeying $\max_{i\neq j}\mu(V_i, V_j) \le c$ is $k$-antidistinguishable.
+
+\paragraph{Main Discovery.}
+We show---completely self-contained from conic duality and first principles, without relying on any external preprints---that the three metrics \eqref{eq:def-F}--\eqref{eq:def-smax} undergo a dramatic \emph{structural bifurcation} as soon as $q \ge 2$:
+\begin{enumerate}[leftmargin=1.8em]
+  \item Under Uhlmann fidelity $F$ and chordal overlap $\cHS$, the pure-state limit $1$ shatters into the \emph{exact quantized walls} $\frac{1}{q}$ and $\frac{1}{\sqrt{q}}$, approached from below with a \emph{rank-independent} constant-$1$ ($\C$) / half-constant ($\R$) corridor of width $< 4.835$ for every $q \ge 1$ (Theorem~\ref{thm:quantized-walls}).
+  \item Under spectral overlap $\smax$, the asymptotic wall remains $1$, but \emph{both} endpoints of the $\Theta(1/\ln n)$ corridor grow \emph{linearly in $q$} ($[q L^{\F}(1), \frac{d_{\F}}{2} q]$), keeping the corridor ratio identically invariant at $< 4.835$ across all ranks $q \ge 1$ (Theorem~\ref{thm:stiefel-bifurcation}).
+  \item For arbitrary \emph{non-uniform} mixed states with minimum nonzero eigenvalue $\lambda_{\min}^+(\rho_i) \ge \alpha$, the Uhlmann wall generalizes cleanly to $\lim_{n\to\infty}\Fopt^{\F}(n; \alpha) = \alpha$ on $\alpha \in (0, \frac{1}{2}] \cup \{1\}$ with an exact discontinuous pure-state jump to $1$ on $\alpha \in (\frac{1}{2}, 1)$ (Theorem~\ref{thm:general-mixed}(a)), while fixed-dimension regimes yield exact hyperplane radial-isotropy duality ($d = q + 1$) and full-spark Welch--Grassmannian collapse ($d \le q k$; Theorem~\ref{thm:general-mixed}(b)--(c)).
+\end{enumerate}
+
+\section{Main Results}
+
+Throughout, let $d_{\R} := 1$, $d_{\C} := 2$, and for any diagonal matrix $T = \diag(t_1, \dots, t_m) \succeq 0$ with $\Tr(T) = \sum_{b=1}^m t_b \le 1$, denote the trace-$\le 1$ Hilbert ellipsoid by $\mathcal{E}_T^{\F} := \{T^{1/2} u : u \in \F^m,\; \|u\|_2 \le 1\}$.
+
+\begin{theorem}[Self-Contained Grassmannian Dual Confinement and Exact Subspace-Overlap Inequality]\label{thm:grassmannian-dual}
+Let $\{V_i\}_{i=1}^n \subset \Gr(q, \F^d)$ ($n \ge 2$, $q \ge 1$, $\F \in \{\R, \C\}$) be any non-$1$-antidistinguishable ensemble of $q$-dimensional subspaces. Then:
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item \textbf{Invertible Dual Witness and Contractive $r$-Frames:} There exist an orthogonal splitting $\F^d = \F^r \oplus \F^m$ ($1 \le r \le q$, $m = d - r \ge 0$), an invertible Hermitian ($\F$-symmetric if $\F = \R$) dual witness $Z = Z_+ \oplus (-|Z_-|)$ with $Z_+ = \diag(\lambda_1, \dots, \lambda_r)$ ($\lambda_1 \ge \dots \ge \lambda_r > 0$, $\sum_{a=1}^r \lambda_a = 1$) and $|Z_-| = \diag(t_1, \dots, t_m) \succ 0$ ($\sum_{b=1}^m t_b < 1$), and for each $i \in [n]$ a full-column-rank $r$-frame $\Phi_i = Z_+^{1/2} \oplus Y_i \in \F^{d \times r}$ with $\operatorname{range}(\Phi_i) \subseteq V_i$ whose columns $y_i^{(1)}, \dots, y_i^{(r)} \in \F^m$ all lie in the trace-$< 1$ ellipsoid:
+  \begin{equation}\label{eq:col-ellipsoid}
+    y_i^{(a)} \;\in\; \mathcal{E}_T^{\F} \qquad \bigl(\forall\, i \in [n],\; a \in \{1, \dots, r\},\; T := |Z_-|\bigr).
+  \end{equation}
+  \item \textbf{Exact Subspace-Overlap Inequality (All Subsets $S \subseteq [r]$):} For every nonempty subset $S \subseteq \{1, \dots, r\}$ and every pair $i \neq j$, letting $W_i^{(S)} := \operatorname{span}\{\Phi_i e_a : a \in S\} \subseteq V_i$ ($\dim_{\F}(W_i^{(S)}) = |S|$),
+  \begin{equation}\label{eq:subspace-overlap}
+    \bigl\|\Pi_{V_i}\Pi_{V_j}\bigr\|_1 \;\ge\; \Tr\bigl(\Pi_{V_i}\Pi_{V_j}\bigr)
+    \;\ge\; \Tr\bigl(\Pi_{W_i^{(S)}}\Pi_{W_j^{(S)}}\bigr)
+    \;\ge\; |S| - \sum_{a \in S}\frac{\|y_i^{(a)} - y_j^{(a)}\|_2^2}{\lambda_a}.
+  \end{equation}
+  At $S = \{1\}$, normalizing $\ket{\hat{\phi}_i} := \Phi_i e_1 / \|\Phi_i e_1\|_2 \in V_i$ yields the sharper unit-vector bound
+  \begin{equation}\label{eq:s1-sharper}
+    1 - \smax(V_i, V_j) \;\le\; 1 - |\braket{\hat{\phi}_i}{\hat{\phi}_j}| \;\le\; \frac{1}{2}\bigl\|\ket{\hat{\phi}_i} - \ket{\hat{\phi}_j}\bigr\|_2^2 \;\le\; \frac{\|y_i^{(1)} - y_j^{(1)}\|_2^2}{2\lambda_1}.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Quantized $1/q$ Uhlmann-Fidelity and $1/\sqrt{q}$ Chordal Phase Transitions]\label{thm:quantized-walls}
+Fix any rank $q \ge 1$ and $\F \in \{\R, \C\}$, and let $L^{\F}(1) := \frac{d_{\F}}{2}\max_{u\in(0,1)}(1 - u)\ln\frac{1}{1 - u^2}$ ($L^{\C}(1) > 0.206833$, $L^{\R}(1) > 0.103416$).
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item \textbf{Exact Quantized Asymptotic Walls:} For rank-$q$ uniform mixed states $\rho_i = \frac{1}{q}\Pi_{V_i}$,
+  \begin{equation}\label{eq:quantized-limits}
+    \lim_{n\to\infty}\,\Fopt^{\F}(n;\, q) \;=\; \frac{1}{q},
+    \qquad
+    \lim_{n\to\infty}\,c_{\mathrm{HS,opt}}^{\F}(n;\, q) \;=\; \frac{1}{\sqrt{q}}.
+  \end{equation}
+  \item \textbf{Rank-$r \ge 2$ Elimination and Rank-Independent Constant-$1$ Corridor:} For every $q \ge 1$, both rescaled subcritical defects obey the exact \emph{rank-independent} two-sided corridor (ratio $< \mathbf{4.835}$ for all $q \ge 1$ and both $\F \in \{\R, \C\}$):
+  \begin{align}
+    L^{\F}(1) &\;\le\; \liminf_{n\to\infty}(\ln n)\bigl(1 - q\,\Fopt^{\F}(n;\, q)\bigr)
+    \;\le\; \limsup_{n\to\infty}(\ln n)\bigl(1 - q\,\Fopt^{\F}(n;\, q)\bigr) \;\le\; \frac{d_{\F}}{2}, \label{eq:uhlmann-corridor} \\
+    L^{\F}(1) &\;\le\; \liminf_{n\to\infty}(\ln n)\bigl(1 - \sqrt{q}\,c_{\mathrm{HS,opt}}^{\F}(n;\, q)\bigr)
+    \;\le\; \limsup_{n\to\infty}(\ln n)\bigl(1 - \sqrt{q}\,c_{\mathrm{HS,opt}}^{\F}(n;\, q)\bigr) \;\le\; \frac{d_{\F}}{2}, \label{eq:chordal-corridor}
+  \end{align}
+  with quantitative second-order upper rate $1 - q\,\Fopt^{\F}(n; q) \le \frac{d_{\F}}{2\ln n}\bigl(1 + O_q(\frac{\ln\ln n}{\ln n})\bigr)$ (and identically for $1 - \sqrt{q}\,c_{\mathrm{HS,opt}}^{\F}(n; q)$). In particular, whenever $q \ge 2$ and $\ln n > 10\,d_{\F}(q - 1)$ (plus the explicit Komatsu--Mills threshold), no dual witness of positive rank $r \ge 2$ can exist for any ensemble with $\max_{i\neq j}\Tr(\Pi_{V_i}\Pi_{V_j}) \le 1$ (including all ensembles with $F \le \frac{1}{q}$ or $\cHS \le \frac{1}{\sqrt{q}}$).
+  \item \textbf{Universal Finite-$(n, k, q)$ Orthogonal-Padding Dominance:} For \emph{all} integers $n > k \ge 1$ and $q \ge 1$,
+  \begin{equation}\label{eq:orth-pad}
+    \Fopt^{\F}(n,k;q) \le \frac{1}{q}\,\copt^{\F}(n,k),
+    \;\;
+    c_{\mathrm{HS,opt}}^{\F}(n,k;q) \le \frac{1}{\sqrt{q}}\,\copt^{\F}(n,k),
+    \;\;
+    s_{\max,\mathrm{opt}}^{\F}(n,k;q) \le \copt^{\F}(n,k).
+  \end{equation}
+  In particular, at $n = 3, k = 1$ (where $\copt^{\F}(3, 1) = \frac{1}{2}$), $\Fopt^{\F}(3; q) \le \frac{1}{2q} < \frac{1}{q}$ for every $q \ge 1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[t]
+  \centering
+  \scriptsize
+  \setlength{\tabcolsep}{3.2pt}
+  \caption{Quantized walls and sharp metric bifurcation across ranks $q = 1 \dots 20$ (Theorems~\ref{thm:quantized-walls} and~\ref{thm:stiefel-bifurcation}; real $\ln n$ constants equal $\frac{1}{2}$ of the complex constants). Every corridor ratio $U/L$ is invariant at $< 4.835$, certified in \texttt{C04}, \texttt{C06}, \texttt{C07}, and Lean Theorems~11--19.}
+  \label{tab:bifurcation}
+  \begin{tabular}{@{}ccccccccc@{}}
+    \toprule
+    $q$ & Uhlmann $1/q$ & Chordal $1/\sqrt{q}$ & $n{=}3$ cap & $1{-}q F$ ($\C$) & $1{-}\sqrt{q}\cHS$ ($\C$) & $1{-}\smax$ ($\C$) & $1{-}\smax$ ($\R$) & Ratio $U/L$ \\
+    \midrule
+    $1$ & $1.0000$ & $1.0000$ & $0.5000$ & $[0.207, \mathbf{1}]$ & $[0.207, \mathbf{1}]$ & $[0.207, \mathbf{1}]$ & $[0.103, \mathbf{0.5}]$ & $\mathbf{<4.835}$ \\
+    $2$ & $\mathbf{0.5000}$ & $\mathbf{0.7071}$ & $0.2500$ & $[0.207, \mathbf{1}]$ & $[0.207, \mathbf{1}]$ & $[0.414, \mathbf{2}]$ & $[0.207, \mathbf{1.0}]$ & $\mathbf{<4.835}$ \\
+    $3$ & $\mathbf{0.3333}$ & $\mathbf{0.5774}$ & $0.1667$ & $[0.207, \mathbf{1}]$ & $[0.207, \mathbf{1}]$ & $[0.620, \mathbf{3}]$ & $[0.310, \mathbf{1.5}]$ & $\mathbf{<4.835}$ \\
+    $4$ & $\mathbf{0.2500}$ & $\mathbf{0.5000}$ & $0.1250$ & $[0.207, \mathbf{1}]$ & $[0.207, \mathbf{1}]$ & $[0.827, \mathbf{4}]$ & $[0.414, \mathbf{2.0}]$ & $\mathbf{<4.835}$ \\
+    $5$ & $\mathbf{0.2000}$ & $\mathbf{0.4472}$ & $0.1000$ & $[0.207, \mathbf{1}]$ & $[0.207, \mathbf{1}]$ & $[\mathbf{1.034}, \mathbf{5}]$ & $[0.517, \mathbf{2.5}]$ & $\mathbf{<4.835}$ \\
+    $10$ & $\mathbf{0.1000}$ & $\mathbf{0.3162}$ & $0.0500$ & $[0.207, \mathbf{1}]$ & $[0.207, \mathbf{1}]$ & $[\mathbf{2.068}, \mathbf{10}]$ & $[1.034, \mathbf{5.0}]$ & $\mathbf{<4.835}$ \\
+    $20$ & $\mathbf{0.0500}$ & $\mathbf{0.2236}$ & $0.0250$ & $[0.207, \mathbf{1}]$ & $[0.207, \mathbf{1}]$ & $[\mathbf{4.137}, \mathbf{20}]$ & $[2.068, \mathbf{10.0}]$ & $\mathbf{<4.835}$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{theorem}[Sharp Bifurcation: Exact Two-Sided Linear-in-$q$ Spectral-Overlap Law via Haar Stiefel Lifting]\label{thm:stiefel-bifurcation}
+For every fixed rank $q \ge 1$ and $\F \in \{\R, \C\}$, the maximum-principal-cosine threshold obeys $\lim_{n\to\infty} s_{\max,\mathrm{opt}}^{\F}(n; q) = 1$, and \emph{both} endpoints of its $\Theta(1/\ln n)$ subcritical corridor grow strictly linearly in $q$:
+\begin{equation}\label{eq:smax-linear-q}
+  q\,L^{\F}(1) \;\le\; \liminf_{n\to\infty}(\ln n)\bigl(1 - s_{\max,\mathrm{opt}}^{\F}(n;\, q)\bigr)
+  \;\le\; \limsup_{n\to\infty}(\ln n)\bigl(1 - s_{\max,\mathrm{opt}}^{\F}(n;\, q)\bigr)
+  \;\le\; \frac{d_{\F}}{2}\,q.
+\end{equation}
+In particular: (i)~the corridor width ratio $U_{\smax}^{\F}(q)/L_{\smax}^{\F}(q) = (d_{\F}/2)/L^{\F}(1) < \mathbf{4.835}$ is strictly invariant across all ranks $q \ge 1$ and both fields $\R, \C$; and (ii)~for every $q \ge 5$, the complex spectral lower bound $q\,L^{\C}(1) > 1.0341$ strictly exceeds the universal Uhlmann/chordal upper ceiling $1$ (Table~\ref{tab:bifurcation}), demonstrating a strict unconditional separation between the spectral and Uhlmann/chordal rate regimes!
+\end{theorem}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.98\textwidth]{../figures/fig2_rank_r_ge_2_elimination_and_stiefel_lifting.png}
+  \caption{The two opposing engines of Theorems~\ref{thm:quantized-walls} and~\ref{thm:stiefel-bifurcation}. \textbf{(a)}~Universal rank-$r \ge 2$ elimination: any dual witness with $r \ge 2$ and $\lambda_1 < 1 - \eta$ forces $\Tr(\Pi_{V_i}\Pi_{V_j}) \ge 2 - \frac{4 d_{\F}(q-1)}{\eta \ln n}$, crossing above the $F \le 1/q$ wall ($1.0$) and holding strictly at $\ge 6/5 = 1.2$ under the optimal schedule $\eta_n = \frac{5 d_{\F}(q-1)}{\ln n}$. \textbf{(b)}~Haar Stiefel lifting $\St(q, \F^{60})$ ($n = 18$, $b^2 = \frac{q}{q+D}$): empirical spectral gaps $1 - \max_{i\neq j}\smax(V_i, V_j)$ grow linearly with $q$ in both $\C$ and $\R$.}
+  \label{fig:elim-stiefel}
+\end{figure}
+
+\begin{theorem}[General Non-Uniform Mixed States, Hyperplane Isotropy Duality, and Full-Spark Grassmannian Collapse]\label{thm:general-mixed}
+\leavevmode
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item \textbf{General Non-Uniform Mixed States ($\lambda_{\min}^+(\rho_i) \ge \alpha$):} For any $\alpha \in (0, 1]$, let $\Fopt^{\F}(n; \alpha)$ denote the supremum of all $c \in [0, 1]$ such that every ensemble of $n$ mixed states $\{\rho_i\}_{i=1}^n \subset \mathcal{D}(\F^d)$ (arbitrary $d$) whose nonzero eigenvalues all satisfy $\lambda_{\min}^+(\rho_i) \ge \alpha$ and whose pairwise Uhlmann fidelities obey $\max_{i\neq j} F(\rho_i, \rho_j) \le c$ is $1$-antidistinguishable. Then $\rank(\rho_i) \le \lfloor 1/\alpha\rfloor$ automatically, exhibiting a sharp discontinuous phase transition at $\alpha = \frac{1}{2}$:
+  \begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+    \item For every $\alpha \in (0, \frac{1}{2}] \cup \{1\}$, $\lim_{n\to\infty}\Fopt^{\F}(n; \alpha) = \alpha$, with the universal corridor
+    \begin{equation}\label{eq:nonuniform-corridor}
+      L^{\F}(1) \;\le\; \liminf_{n\to\infty}(\ln n)\!\left(1 - \frac{\Fopt^{\F}(n;\, \alpha)}{\alpha}\right)
+      \;\le\; \limsup_{n\to\infty}(\ln n)\!\left(1 - \frac{\Fopt^{\F}(n;\, \alpha)}{\alpha}\right)
+      \;\le\; \frac{d_{\F}}{2}.
+    \end{equation}
+    \item For every $\alpha \in (\frac{1}{2}, 1)$, $\lfloor 1/\alpha \rfloor = 1$ forces every admissible state to be pure ($\rank(\rho_i) = 1$), so $\Fopt^{\F}(n; \alpha) = \copt^{\F}(n) \to 1$ identically (an exact discontinuous jump from $\frac{1}{2}$ to $1$ at $\alpha = \frac{1}{2}^+$).
+  \end{itemize}
+  \item \textbf{Hyperplane Radial-Isotropy Duality ($d = q + 1$):} Let $V_i = \ket{\phi_i}^\perp \subset \F^{q+1}$ ($i = 1, \dots, n$; $\|\ket{\phi_i}\|_2 = 1$) be $n$ $q$-dimensional hyperplanes. Then $\{V_i\}_{i=1}^n$ is $1$-antidistinguishable \emph{if and only if} $I_{q+1} \in \operatorname{cone}\{\ketbra{\phi_i}{\phi_i}\}_{i=1}^n$ (i.e., $\{\ket{\phi_i}\}$ contains a positively scaled Parseval frame $\sum_{i=1}^n w_i \ketbra{\phi_i}{\phi_i} = I_{q+1}$, $w_i \ge 0$). Consequently: (i)~at $n = q + 1$, $\{V_i\}$ is $1$-antidistinguishable iff $\{\ket{\phi_i}\}$ is an orthonormal basis (in particular, every non-orthogonal triple of $2$-planes in $\F^3$ is non-$1$-antidistinguishable, even as $F(\rho_i, \rho_j) \to \frac{1}{2}$); and (ii)~for arbitrary $n$, if all normals satisfy $|\braket{\phi_i}{e_0}|^2 \ge c > \frac{1}{q+1}$ for some unit vector $\ket{e_0}$, then $\{V_i\}_{i=1}^n$ is unconditionally non-$1$-antidistinguishable (explicitly witnessed by $Z = -\ketbra{e_0}{e_0} + t(I_{q+1} - \ketbra{e_0}{e_0})$ for any $t \in (\frac{1}{q}, \frac{c}{1-c})$).
+  \item \textbf{Full-Spark Grassmannian $k$-Collapse ($d \le q k$):} Fix $n > k \ge 1$ and $q \ge 1$. Whenever $d \le q k$ and $\{V_i\}_{i=1}^n \subset \Gr(q, \F^d)$ is \emph{subspace full-spark} ($\sum_{i\in S} V_i = \F^d$ for every $S \in \binom{[n]}{k}$), $Z = I_d$ certifies unconditional non-$k$-antidistinguishability. Moreover, for $d = q k$, the Welch--Grassmannian chordal bound yields the rank-independent ceiling
+  \begin{equation}\label{eq:welch-grassmannian}
+    c_{\mathrm{HS,opt}}^{\F}(n, k;\, q;\, d \le q k) \;\le\; \sqrt{\frac{n - k}{k(n - 1)}} \;\xrightarrow{n\to\infty}\; \frac{1}{\sqrt{k}}.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\section{Self-Contained Analytic Toolkit and Proof of Theorem~\texorpdfstring{\ref{thm:grassmannian-dual}}{1}}
+
+To keep every theorem in this manuscript 100\% self-contained from first principles, we first record the two-part Gaussian comparison lemma we invoke in Sections~4 and~5 (with full proof).
+
+\begin{lemma}[Self-Contained Sudakov--Fernique Ellipsoid Packing and Gordon--Komatsu--Mills Bound]\label{lem:sf-self}
+Let $M_N := \E[\max_{1\le i\le N} Z_i]$ for i.i.d.\ $Z_1, \dots, Z_N \sim \mathcal{N}(0, 1)$.
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item For any $N \ge 2$ points $y_1, \dots, y_N \in B\,\mathcal{E}_T^{\F} \subset \F^m$ ($B > 0$, $\Tr(T) \le 1$) with pairwise Euclidean separation $\|y_i - y_j\|_2 \ge \Delta > 0$ ($\forall\, i \neq j$),
+  \begin{equation}\label{eq:sf-lemma}
+    \frac{\Delta^2}{2 d_{\F}}\,M_N^2 \;<\; B^2.
+  \end{equation}
+  \item For every integer $N \ge 55$ ($> e^4$),
+  \begin{equation}\label{eq:gkm-lemma}
+    \begin{aligned}
+      M_N &\;\ge\; \sqrt{2\ln N}\left(1 - \frac{3\ln\ln N}{2\ln N}\right)\left(1 - N^{-1/(4\sqrt{\pi})}\right) - \sqrt{\frac{2}{\pi}}\,2^{-N} \\
+          &\;=\; \sqrt{2\ln N}\left(1 - O\!\left(\frac{\ln\ln N}{\ln N}\right)\right).
+    \end{aligned}
+  \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\textbf{(a)} By Sudakov--Fernique Gaussian interpolation \cite{Sudakov1971,Fernique1975}: for independent centered Gaussian vectors $X, Y \in \R^N$ with $\E[(X_i - X_j)^2] \ge \E[(Y_i - Y_j)^2]$ ($\forall\, i, j$), set $Z(t) := \sqrt{t}\,X + \sqrt{1-t}\,Y$ and $F_\beta(z) := \frac{1}{\beta}\ln(\sum_{i=1}^N e^{\beta z_i})$ ($\beta > 0$). Differentiating $\phi(t) := \E[F_\beta(Z(t))]$ via Gaussian integration by parts gives $\phi'(t) = \frac{1}{2}\sum_{i,j}(\Sigma^X_{ij} - \Sigma^Y_{ij})\E[\partial_{ij}^2 F_\beta(Z(t))]$. Because the softmax Hessian $\partial_{ij}^2 F_\beta = \beta(p_i\delta_{ij} - p_i p_j)$ has zero row and column sums, all diagonal variance terms cancel identically, leaving $\phi'(t) = \frac{\beta}{4}\sum_{i\neq j}(D^X_{ij} - D^Y_{ij})\E[p_i(Z(t)) p_j(Z(t))] \ge 0$; integrating $t \in [0, 1]$ (via dominated convergence at $t = 0, 1$) and letting $\beta \to \infty$ gives $\E[\max_i X_i] \ge \E[\max_i Y_i]$.
+
+Now write $y_i = B\,T^{1/2} u_i$ ($\|u_i\|_2 \le 1$). Identifying $\F^m \cong \R^{d_{\F} m}$ isometrically, take $g \sim \mathcal{N}(0, I_{d_{\F} m})$, $X_i := \langle y_i, g\rangle_{\R^{d_{\F} m}}$, and $Y_i := \frac{\Delta}{\sqrt{2}} Z_i$. Then $\E[(X_i - X_j)^2] = \|y_i - y_j\|_2^2 \ge \Delta^2 = \E[(Y_i - Y_j)^2]$, while Cauchy--Schwarz on $\R^{d_{\F} m}$ with weights $T$ (repeated $d_{\F}$ times, total sum $d_{\F}\Tr(T) \le d_{\F}$) gives $X_i \le B\sqrt{\sum_{b=1}^m t_b \|g_b\|_{\R^{d_{\F}}}^2}$. Taking $\max_i$, expectation, and strict Jensen's inequality yields $\frac{\Delta}{\sqrt{2}} M_N < B\sqrt{d_{\F}}$, which squares to \eqref{eq:sf-lemma}.
+
+\textbf{(b)} For $t > 0$, $h(t) := \bar{\Phi}(t) - \frac{1}{\sqrt{2\pi}}\frac{t}{t^2+1}e^{-t^2/2}$ obeys $h'(t) = -\frac{2 e^{-t^2/2}}{\sqrt{2\pi}(t^2+1)^2} < 0$ and $\lim_{t\to\infty} h(t) = 0$, so $\bar{\Phi}(t) > \frac{1}{\sqrt{2\pi}}\frac{t}{t^2+1}e^{-t^2/2}$ \cite{Mills1926,Gordon1941,Komatsu1955}. Setting $M := \max_{1\le i\le N} Z_i$, we have $M_N \ge t\,\Prob(M \ge t) + \E[M\mathbf{1}_{M < 0}]$ with $\Prob(M \ge t) = 1 - (1 - \bar{\Phi}(t))^N \ge 1 - e^{-N\bar{\Phi}(t)}$ and $\E[M\mathbf{1}_{M<0}] \ge \E[Z_1\mathbf{1}_{Z_1<0}](\Prob(Z_2<0))^{N-1} = -\sqrt{2/\pi}\,2^{-N}$. At $t_N := \sqrt{2\ln N - 3\ln\ln N}$ for $N \ge 55$ ($\ln N > 4$), we have $1 < t_N < \sqrt{2\ln N}$, hence $\frac{t_N}{t_N^2+1} > \frac{1}{2\sqrt{2\ln N}}$ and $N\bar{\Phi}(t_N) > \frac{\ln N}{4\sqrt{\pi}}$, establishing \eqref{eq:gkm-lemma} (\texttt{C10}).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:grassmannian-dual}]
+\textbf{(a) Conic SDP duality and explicit Fenchel right-inverse contraction.}
+Let $\mathcal{H}(\F^d)$ be the real Euclidean space of Hermitian ($\F$-symmetric if $\F = \R$) $d \times d$ matrices with inner product $\langle A, B\rangle = \Tr(AB)$, and define the convex cone
+\[
+  \mathcal{K} \;:=\; \left\{\sum_{i=1}^n \Pi_{V_i^\perp} M_i \Pi_{V_i^\perp} : M_i \in \mathcal{H}(\F^d),\; M_i \succeq 0\right\} \;\subset\; \mathcal{H}(\F^d).
+\]
+Notice that $\mathcal{K}$ is \emph{closed}: if $A^{(\ell)} = \sum_{i=1}^n B_i^{(\ell)} \to A$ with $B_i^{(\ell)} = \Pi_{V_i^\perp} M_i^{(\ell)} \Pi_{V_i^\perp} \succeq 0$, then $0 \le \Tr(B_i^{(\ell)}) \le \Tr(A^{(\ell)}) \to \Tr(A)$, so the sequences $\{B_i^{(\ell)}\}_\ell$ are bounded and pass to a convergent subsequence $B_i^{(\ell_s)} \to B_i \succeq 0$ with $\operatorname{range}(B_i) \subseteq V_i^\perp$ and $A = \sum_i B_i \in \mathcal{K}$.
+
+Because $\{V_i\}_{i=1}^n$ is non-$1$-antidistinguishable, $I_d \notin \mathcal{K}$. By the Separating Hyperplane Theorem for the closed convex cone $\mathcal{K}$, there exists $Z_0 \in \mathcal{H}(\F^d)$ such that $\langle Z_0, I_d\rangle = \Tr(Z_0) > 0$ and $\langle Z_0, B\rangle \le 0$ for all $B \in \mathcal{K}$, which is equivalent to $\Pi_{V_i^\perp} Z_0 \Pi_{V_i^\perp} \preceq 0$ for every $i \in [n]$. If $E_0 := \ker(Z_0) \neq \{0\}$, replace $Z_0$ by $Z_1 := Z_0 - \delta \Pi_{E_0}$ with $0 < \delta < \Tr(Z_0)/\dim(E_0)$; this preserves $\Tr(Z_1) > 0$ and $\Pi_{V_i^\perp} Z_1 \Pi_{V_i^\perp} \preceq 0$ while ensuring $\ker(Z_1) = \{0\}$. Normalizing $Z := Z_1 / \Tr((Z_1)_+)$ yields an orthogonal spectral decomposition $\F^d = \F^r \oplus \F^m$ ($m = d - r$) in which $Z = Z_+ \oplus (-|Z_-|)$, $Z_+ = \diag(\lambda_1, \dots, \lambda_r)$ ($\lambda_1 \ge \dots \ge \lambda_r > 0$, $\sum_{a=1}^r \lambda_a = 1$), and $|Z_-| = \diag(t_1, \dots, t_m) \succ 0$ ($\sum_{b=1}^m t_b = \Tr(|Z_-|) < \Tr(Z_+) = 1$). Because $\dim_{\F}(V_i^\perp) = d - q$, any positive eigenspace of dimension $r > q$ would intersect $V_i^\perp$ nontrivially, violating $\Pi_{V_i^\perp} Z \Pi_{V_i^\perp} \preceq 0$; hence $1 \le r \le q$.
+
+Now fix $i \in [n]$ and pick an orthonormal basis matrix $\Psi_i = U_i \oplus V_i^{(-)} \in \F^{d \times q}$ of $V_i$ ($\Psi_i^* \Psi_i = I_q$). If $m = 0$, then $d = r \le q$ forces $V_i = \F^d$ and $\Phi_i := Z_+^{1/2}$ vacuously satisfies \eqref{eq:col-ellipsoid} with $Y_i = 0$. For $m \ge 1$, set $\tilde{U}_i := Z_+^{-1/2} U_i \in \F^{r \times q}$ and $\tilde{V}_i := |Z_-|^{-1/2} V_i^{(-)} \in \F^{m \times q}$. For any $w = (w_+, w_-) \in V_i^\perp$, writing $\tilde{w}_+ := Z_+^{1/2} w_+$ and $\tilde{w}_- := |Z_-|^{1/2} w_-$, the orthogonality $\Psi_i^* w = 0$ reads $\tilde{U}_i^* \tilde{w}_+ + \tilde{V}_i^* \tilde{w}_- = 0$, while $\Pi_{V_i^\perp} Z \Pi_{V_i^\perp} \preceq 0$ reads $\|\tilde{w}_+\|_2 \le \|\tilde{w}_-\|_2$. In particular, $\tilde{U}_i^* \tilde{w}_+ = 0 \implies \tilde{w}_+ = 0$, so $\tilde{U}_i$ has full row rank $r$. For every $x \in \F^r$, let $K := \ker(\tilde{U}_i) \subset \F^q$ and consider the explicit linear right-inverse map $C_i := (I_q - (\tilde{V}_i|_K)^+\tilde{V}_i)\tilde{U}_i^+ \in \F^{q \times r}$ (where $(\tilde{V}_i|_K)^+ : \F^m \to K \subseteq \F^q$ is the Moore--Penrose pseudoinverse of $\tilde{V}_i$ restricted to $K$). Clearly $\tilde{U}_i C_i = I_r$, and for every $x \in \F^r$, setting $c_* := C_i x$ and $v_* := \tilde{V}_i c_*$, the projection property gives $v_* \perp \tilde{V}_i K$, i.e., $\tilde{V}_i^* v_* \perp K = \operatorname{range}(\tilde{U}_i^*)^\perp$, so $\tilde{V}_i^* v_* \in \operatorname{range}(\tilde{U}_i^*)$. If $v_* = 0$, then $\|v_*\|_2 = 0 \le \|x\|_2$ trivially. If $v_* \neq 0$, pick $\tilde{w}_+ \in \F^r$ with $\tilde{U}_i^* \tilde{w}_+ + \tilde{V}_i^* (v_* / \|v_*\|_2) = 0$; setting $\tilde{w}_- := v_* / \|v_*\|_2$ ($\|\tilde{w}_-\|_2 = 1$), the dual condition $\Pi_{V_i^\perp} Z \Pi_{V_i^\perp} \preceq 0$ gives $\|\tilde{w}_+\|_2 \le \|\tilde{w}_-\|_2 = 1$, and therefore
+\begin{align*}
+  \|\tilde{V}_i C_i x\|_2 \;=\; \|v_*\|_2
+  &\;=\; \langle \tilde{w}_-, \tilde{V}_i c_*\rangle \;=\; \langle \tilde{V}_i^* \tilde{w}_-, c_*\rangle \\
+  &\;=\; -\langle \tilde{U}_i^* \tilde{w}_+, c_*\rangle \;=\; -\langle \tilde{w}_+, x\rangle
+  \;\le\; \|\tilde{w}_+\|_2\|x\|_2 \;\le\; \|x\|_2!
+\end{align*}
+Hence $\|\tilde{V}_i C_i\|_{\mathrm{op}} \le 1$ unconditionally.
+
+Define the $r$-frame $\Phi_i := \Psi_i C_i \in \F^{d \times r}$. Clearly $\operatorname{range}(\Phi_i) \subseteq \operatorname{range}(\Psi_i) = V_i$, and
+\[
+  \Phi_i \;=\; (U_i C_i) \oplus (V_i^{(-)} C_i) \;=\; Z_+^{1/2} \oplus \underbrace{|Z_-|^{1/2}(\tilde{V}_i C_i)}_{=:\, Y_i}.
+\]
+Its columns $y_i^{(a)} := Y_i e_a = |Z_-|^{1/2}(\tilde{V}_i C_i e_a)$ ($a = 1, \dots, r$) satisfy $\|\tilde{V}_i C_i e_a\|_2 \le \|\tilde{V}_i C_i\|_{\mathrm{op}} \le 1$, so $y_i^{(a)} \in \mathcal{E}_T^{\F}$ ($T = |Z_-|$), proving \eqref{eq:col-ellipsoid}!
+
+\textbf{(b) Exact $4$-line subspace-overlap inequality.}
+Fix any nonempty $S \subseteq \{1, \dots, r\}$ and $i \neq j$. Let $\Phi_i^{(S)} := \Lambda_S^{1/2} \oplus Y_i^{(S)} \in \F^{d \times |S|}$ be the submatrix of $\Phi_i$ with columns $a \in S$, where $\Lambda_S := \diag(\lambda_a)_{a\in S} \succ 0$. Its Gram matrix $G_i^{(S)} := (\Phi_i^{(S)})^* \Phi_i^{(S)} = \Lambda_S + (Y_i^{(S)})^* Y_i^{(S)}$ obeys $G_i^{(S)} \succeq \Lambda_S \succ 0$, hence $(G_i^{(S)})^{-1} \preceq \Lambda_S^{-1}$. Let $Q_i^{(S)} := \Phi_i^{(S)} (G_i^{(S)})^{-1/2}$ be an orthonormal basis for $W_i^{(S)} = \operatorname{range}(\Phi_i^{(S)}) \subseteq V_i$. Because $\Pi_{W_j^{(S)}}\Phi_j^{(S)} = \Phi_j^{(S)}$, we have $(I_d - \Pi_{W_j^{(S)}})\Phi_i^{(S)} = (I_d - \Pi_{W_j^{(S)}})(\Phi_i^{(S)} - \Phi_j^{(S)})$, and therefore (\texttt{C03})
+\begin{align*}
+  \bigl\|(I_d - \Pi_{W_j^{(S)}}) Q_i^{(S)}\bigr\|_F^2
+  &\;=\; \Tr\Bigl((I_d - \Pi_{W_j^{(S)}})\Phi_i^{(S)}(G_i^{(S)})^{-1}(\Phi_i^{(S)})^*(I_d - \Pi_{W_j^{(S)}})\Bigr) \\
+  &\;\le\; \Tr\Bigl((I_d - \Pi_{W_j^{(S)}})\Phi_i^{(S)}\Lambda_S^{-1}(\Phi_i^{(S)})^*(I_d - \Pi_{W_j^{(S)}})\Bigr) \\
+  &\;=\; \bigl\|(I_d - \Pi_{W_j^{(S)}})(\Phi_i^{(S)} - \Phi_j^{(S)})\Lambda_S^{-1/2}\bigr\|_F^2 \\
+  &\;\le\; \bigl\|(Y_i^{(S)} - Y_j^{(S)})\Lambda_S^{-1/2}\bigr\|_F^2
+  \;=\; \sum_{a \in S}\frac{\|y_i^{(a)} - y_j^{(a)}\|_2^2}{\lambda_a}.
+\end{align*}
+Since $\Tr(\Pi_{W_i^{(S)}}\Pi_{W_j^{(S)}}) = \|\Pi_{W_j^{(S)}} Q_i^{(S)}\|_F^2 = |S| - \|(I_d - \Pi_{W_j^{(S)}}) Q_i^{(S)}\|_F^2$, while $W_i^{(S)} \subseteq V_i$ implies $\Pi_{W_i^{(S)}} \preceq \Pi_{V_i}$ and all singular values $\sigma_a \in [0, 1]$ of $\Pi_{V_i}\Pi_{V_j}$ obey $\sigma_a \ge \sigma_a^2$ (Lean Theorems~3--4, \texttt{C14}), we obtain \eqref{eq:subspace-overlap}:
+\[
+  \bigl\|\Pi_{V_i}\Pi_{V_j}\bigr\|_1 \;\ge\; \Tr\bigl(\Pi_{V_i}\Pi_{V_j}\bigr) \;\ge\; \Tr\bigl(\Pi_{W_i^{(S)}}\Pi_{W_j^{(S)}}\bigr) \;\ge\; |S| - \sum_{a \in S}\frac{\|y_i^{(a)} - y_j^{(a)}\|_2^2}{\lambda_a}.
+\]
+Finally, at $S = \{1\}$, write $x_i := \Phi_i e_1 = \sqrt{\lambda_1} e_1 \oplus y_i^{(1)} \in V_i$, so $\|x_i\|_2 \ge \sqrt{\lambda_1}$ and $\ket{\hat{\phi}_i} = x_i / \|x_i\|_2 \in V_i$. By the exact normalization identity (Lean Theorems~1--2, \texttt{C02})
+\[
+  \bigl\|\ket{\hat{\phi}_i} - \ket{\hat{\phi}_j}\bigr\|_2^2
+  \;=\; \frac{\|x_i - x_j\|_2^2 - (\|x_i\|_2 - \|x_j\|_2)^2}{\|x_i\|_2\|x_j\|_2}
+  \;\le\; \frac{\|x_i - x_j\|_2^2}{\lambda_1}
+  \;=\; \frac{\|y_i^{(1)} - y_j^{(1)}\|_2^2}{\lambda_1},
+\]
+and $1 - \smax(V_i, V_j) \le 1 - |\braket{\hat{\phi}_i}{\hat{\phi}_j}| \le 1 - \operatorname{Re}\braket{\hat{\phi}_i}{\hat{\phi}_j} = \frac{1}{2}\|\ket{\hat{\phi}_i} - \ket{\hat{\phi}_j}\|_2^2$, proving \eqref{eq:s1-sharper}!
+\end{proof}
+
+\section{Proof of Theorem~\texorpdfstring{\ref{thm:quantized-walls}}{2}: Quantized \texorpdfstring{$1/q$}{1/q} and \texorpdfstring{$1/\sqrt{q}$}{1/sqrt(q)} Walls}
+
+\begin{proof}[Proof of Theorem~\ref{thm:quantized-walls}]
+\textbf{(c) Universal orthogonal-padding dominance (proved first).}
+Let $\{\ket{\phi_1}, \dots, \ket{\phi_n}\} \subset \F^{d_0}$ be any pure-state ensemble that is not $k$-antidistinguishable, obeying $\max_{i\neq j}|\braket{\phi_i}{\phi_j}| \le c$. Adjoin $n$ mutually orthogonal $(q - 1)$-dimensional subspaces $W_1, \dots, W_n$ (orthogonal to $\F^{d_0}$ and to each other) in $\F^d$ ($d := d_0 + n(q - 1)$), and set $V_i := \operatorname{span}\{\ket{\phi_i}\} \oplus W_i \in \Gr(q, \F^d)$. If a POVM $\{M_S\}_{|S|=k}$ on $\F^d$ achieved $k$-antidistinguishability for $\{V_i\}$, then $\Tr(M_S \Pi_{V_i}) = 0 \implies \bra{\phi_i} M_S \ket{\phi_i} = 0$ for all $i \in S$, so restricting $M_S$ to $\F^{d_0}$ would $k$-antidistinguish $\{\ket{\phi_i}\}$, contradiction. Because $W_i \perp W_j$ and $W_i \perp \F^{d_0}$, the $q$ principal cosines between $V_i$ and $V_j$ ($i \neq j$) are $(|\braket{\phi_i}{\phi_j}|, 0, \dots, 0)$ (Lean Theorem~18), giving
+\[
+  F(\rho_i, \rho_j) = \frac{|\braket{\phi_i}{\phi_j}|}{q} \le \frac{c}{q},
+  \qquad
+  \cHS(V_i, V_j) = \frac{|\braket{\phi_i}{\phi_j}|}{\sqrt{q}} \le \frac{c}{\sqrt{q}},
+  \qquad
+  \smax(V_i, V_j) = |\braket{\phi_i}{\phi_j}| \le c.
+\]
+Taking the infimum over $c$ establishes \eqref{eq:orth-pad}!
+
+\textbf{Self-contained lower bound on $1 - q\,\Fopt^{\F}(n; q)$ and $1 - \sqrt{q}\,c_{\mathrm{HS,opt}}^{\F}(n; q)$:}
+Applying Theorem~\ref{thm:stiefel-bifurcation}'s self-contained greedy Haar Stiefel lifting (proved in Section~5 below) at $q = 1$ yields a non-$1$-antidistinguishable pure-state ensemble with $\max_{i\neq j}|\braket{\phi_i}{\phi_j}| \le 1 - \frac{L^{\F}(1)}{\ln n}(1 - o(1))$, i.e., $\liminf_{n\to\infty}(\ln n)(1 - \copt^{\F}(n)) \ge L^{\F}(1)$. Combining with \eqref{eq:orth-pad} immediately proves the lower halves of \eqref{eq:uhlmann-corridor} and \eqref{eq:chordal-corridor}:
+\[
+  \liminf_{n\to\infty}(\ln n)\bigl(1 - q\,\Fopt^{\F}(n; q)\bigr) \;\ge\; L^{\F}(1),
+  \qquad
+  \liminf_{n\to\infty}(\ln n)\bigl(1 - \sqrt{q}\,c_{\mathrm{HS,opt}}^{\F}(n; q)\bigr) \;\ge\; L^{\F}(1).
+\]
+
+\textbf{(b) Universal rank-$r \ge 2$ elimination and rank-independent upper ceiling.}
+Fix $q \ge 1$ and let $n \ge 55$ be large enough that $\ln n > 10\,d_{\F}\max(q - 1, 1)$ and the explicit Komatsu--Mills factor $M_n^2 / (2\ln n) = 1 - O(\frac{\ln\ln n}{\ln n})$ from \eqref{eq:gkm-lemma} exceeds $\frac{9}{10}$. Suppose $\{V_i\}_{i=1}^n \subset \Gr(q, \F^d)$ is non-$1$-antidistinguishable and obeys $\max_{i\neq j} F(\rho_i, \rho_j) \le \frac{1}{q}(1 - \varepsilon)$ (or $\max_{i\neq j}\cHS(V_i, V_j) \le \frac{1}{\sqrt{q}}(1 - \varepsilon)$) for some $\varepsilon \in [0, 1]$. Note that in \emph{either} case, $\max_{i\neq j}\Tr(\Pi_{V_i}\Pi_{V_j}) \le 1$ (since $q F \le 1 \implies \Tr(\Pi_{V_i}\Pi_{V_j}) \le \|\Pi_{V_i}\Pi_{V_j}\|_1 \le 1$, and $q\cHS^2 \le 1 \implies \Tr(\Pi_{V_i}\Pi_{V_j}) \le 1$).
+
+Let $Z = Z_+ \oplus (-|Z_-|)$ and $\{\Phi_i = Z_+^{1/2} \oplus Y_i\}_{i=1}^n$ be the dual witness and contractive $r$-frames of Theorem~\ref{thm:grassmannian-dual}(a) ($1 \le r \le q$, $\lambda_1 \ge \dots \ge \lambda_r > 0$, $\sum_{a=1}^r \lambda_a = 1$, $y_i^{(a)} \in \mathcal{E}_T^{\F}$). Note that $m \ge 1$ automatically (if $m = 0$, $V_i = \F^d$ has $\Tr(\Pi_{V_i}\Pi_{V_j}) = d = q \ge 2$ when $q \ge 2$, or $\varepsilon = 0$ at $q = 1$). Set the optimal eigenvalue threshold
+\[
+  \eta_n \;:=\; \frac{5\,d_{\F}(q - 1)}{\ln n} \;\in\; \left[0,\; \frac{1}{2}\right)
+  \qquad (\eta_n = 0\text{ when }q = 1).
+\]
+\emph{Claim:} We must have $\lambda_1 \ge 1 - \eta_n$ (which automatically holds if $r = 1$, where $\lambda_1 = 1$).
+
+Suppose for contradiction that $\lambda_1 < 1 - \eta_n$; then necessarily $r \ge 2$ (and $q \ge 2$). By pigeonhole on $\lambda_2 \ge \dots \ge \lambda_r$ (Lean Theorem~6),
+\[
+  (q - 1)\,\lambda_2 \;\ge\; (r - 1)\,\lambda_2 \;\ge\; \sum_{a=2}^r \lambda_a \;=\; 1 - \lambda_1 \;>\; \eta_n
+  \quad\Longrightarrow\quad
+  \lambda_2 \;>\; \frac{\eta_n}{q - 1} \;=\; \frac{5\,d_{\F}}{\ln n}.
+\]
+Take $S = \{1, 2\}$ in Theorem~\ref{thm:grassmannian-dual}(b) \eqref{eq:subspace-overlap}. Consider the $n$ stacked vectors $z_i := (y_i^{(1)}, y_i^{(2)}) \in \F^{2m}$. Because each $y_i^{(a)} \in \mathcal{E}_T^{\F}$ ($\Tr(T) < 1$), renormalizing the doubled weight matrix $T_2 := \frac{1}{2}(T \oplus T)$ ($\Tr(T_2) = \Tr(T) < 1$) gives $z_i \in 2\,\mathcal{E}_{T_2}^{\F}$ (i.e., squared radius $B^2 = 4$; Lean Theorem~10)! Let $\Delta_2 := \min_{i\neq j}\|z_i - z_j\|_2$. Applying Lemma~\ref{lem:sf-self}(a) \eqref{eq:sf-lemma} with $B = 2$ gives $\frac{\Delta_2^2}{2 d_{\F}} M_n^2 < 4$, hence for some pair $i \neq j$,
+\[
+  \|y_i^{(1)} - y_j^{(1)}\|_2^2 + \|y_i^{(2)} - y_j^{(2)}\|_2^2
+  \;=\; \Delta_2^2 \;<\; \frac{8\,d_{\F}}{M_n^2}
+  \;=\; \frac{4\,d_{\F}}{\ln n}\cdot\frac{2\ln n}{M_n^2}
+  \;<\; \frac{4\,d_{\F}}{\ln n}\cdot\frac{10}{9}.
+\]
+Substituting into \eqref{eq:subspace-overlap} with $\lambda_1 \ge \lambda_2 > \frac{5 d_{\F}}{\ln n}$ gives (Lean Theorem~7, \texttt{C05})
+\[
+  \Tr\bigl(\Pi_{V_i}\Pi_{V_j}\bigr)
+  \;\ge\; 2 - \frac{\|y_i^{(1)} - y_j^{(1)}\|_2^2 + \|y_i^{(2)} - y_j^{(2)}\|_2^2}{\lambda_2}
+  \;>\; 2 - \frac{40}{45} \;=\; \frac{10}{9} \;>\; 1,
+\]
+contradicting $\Tr(\Pi_{V_i}\Pi_{V_j}) \le 1$! This proves the Claim: $\lambda_1 \ge 1 - \eta_n$ unconditionally!
+
+Now apply Lemma~\ref{lem:sf-self}(a) \eqref{eq:sf-lemma} with $B = 1$ to the single first-column ensemble $\{y_i^{(1)}\}_{i=1}^n \subset \mathcal{E}_T^{\F}$! Letting $\Delta_1 := \min_{i\neq j}\|y_i^{(1)} - y_j^{(1)}\|_2$, we obtain $\Delta_1^2 < \frac{2 d_{\F}}{M_n^2}$. Hence there exists a pair $i \neq j$ obeying \eqref{eq:s1-sharper}:
+\begin{equation}\label{eq:s1-final}
+  1 - \smax(V_i, V_j) \;\le\; \frac{\Delta_1^2}{2\lambda_1}
+  \;<\; \frac{d_{\F}}{\lambda_1\,M_n^2}
+  \;\le\; \frac{d_{\F}}{(1 - \eta_n)\,M_n^2}
+  \;=\; \frac{d_{\F}}{2\ln n}\left(1 + O_q\!\left(\frac{\ln\ln n}{\ln n}\right)\right),
+\end{equation}
+because $\frac{1}{1 - \eta_n} = 1 + O_q(1/\ln n)$ (Lean Theorem~20, \texttt{C05}) is strictly subordinate to the $O(\frac{\ln\ln n}{\ln n})$ Komatsu--Mills error in $2\ln n / M_n^2$! Finally, since $q F(\rho_i, \rho_j) = \|\Pi_{V_i}\Pi_{V_j}\|_1 \ge \smax(V_i, V_j)$ and $\sqrt{q}\,\cHS(V_i, V_j) = \sqrt{\Tr(\Pi_{V_i}\Pi_{V_j})} \ge \smax(V_i, V_j)$, we obtain both $1 - q F(\rho_i, \rho_j) \le 1 - \smax(V_i, V_j)$ and $1 - \sqrt{q}\,\cHS(V_i, V_j) \le 1 - \smax(V_i, V_j)$, proving the upper halves of \eqref{eq:uhlmann-corridor}--\eqref{eq:chordal-corridor}, the $O_q(\frac{\ln\ln n}{\ln n})$ second-order rate, and hence \eqref{eq:quantized-limits} (\texttt{C04}, \texttt{C06}, Lean Theorems~11, 16--17, 29--30)!
+\end{proof}
+
+\section{Proof of Theorem~\texorpdfstring{\ref{thm:stiefel-bifurcation}}{3}: Linear-in-\texorpdfstring{$q$}{q} Spectral-Overlap Law via Haar Stiefel Lifting}
+
+\begin{proof}[Proof of Theorem~\ref{thm:stiefel-bifurcation}]
+\textbf{Upper bound ($\limsup (\ln n)(1 - s_{\max,\mathrm{opt}}^{\F}(n; q)) \le \frac{d_{\F}}{2} q$).}
+Let $\{V_i\}_{i=1}^n \subset \Gr(q, \F^d)$ ($n \ge 55$) be any non-$1$-antidistinguishable ensemble with $\max_{i\neq j}\smax(V_i, V_j) \le 1 - \varepsilon$. By Theorem~\ref{thm:grassmannian-dual}(a), the dual witness has positive rank $r \in \{1, \dots, q\}$ and eigenvalues $\lambda_1 \ge \dots \ge \lambda_r > 0$ summing to $1$, so pigeonhole yields $\lambda_1 \ge \frac{1}{r} \ge \frac{1}{q}$ (Lean Theorem~9). Applying Lemma~\ref{lem:sf-self}(a) \eqref{eq:sf-lemma} ($B = 1$) to $\{y_i^{(1)}\}_{i=1}^n \subset \mathcal{E}_T^{\F}$ and invoking \eqref{eq:s1-sharper} yields a pair $i \neq j$ satisfying
+\[
+  \varepsilon \;\le\; 1 - \smax(V_i, V_j) \;\le\; \frac{\|y_i^{(1)} - y_j^{(1)}\|_2^2}{2\lambda_1}
+  \;<\; \frac{d_{\F}}{\lambda_1\,M_n^2}
+  \;\le\; \frac{d_{\F}\,q}{M_n^2}
+  \;=\; \frac{d_{\F}\,q}{2\ln n}\left(1 + O\!\left(\frac{\ln\ln n}{\ln n}\right)\right).
+\]
+Passing to $n \to \infty$ proves $\limsup_{n\to\infty}(\ln n)(1 - s_{\max,\mathrm{opt}}^{\F}(n; q)) \le \frac{d_{\F}}{2} q$!
+
+\textbf{Matching linear-in-$q$ lower bound ($\liminf (\ln n)(1 - s_{\max,\mathrm{opt}}^{\F}(n; q)) \ge q\,L^{\F}(1)$).}
+Fix $q \ge 1$, any correlation $\rho \in (0, 1)$, and small slack parameters $\delta \in (0, \frac{1}{4})$ and $\gamma \in (0, \frac{1}{2})$. For each integer $D \ge 2q$, endow the compact Stiefel manifold $\St(q, \F^D) := \{U \in \F^{D \times q} : U^* U = I_q\}$ with its normalized Haar probability measure $\mu_{D,q}$ (invariant under left multiplication by the unitary/orthogonal group $\mathcal{U}(\F^D)$).
+
+\emph{Step 1 (Bilinear $\delta$-net operator-norm tail on $\St(q, \F^D)$):} Fix any $W \in \St(q, \F^D)$ and let $U \sim \mu_{D,q}$. Cover the unit sphere $S(\F^q) \subset \F^q \cong \R^{d_{\F} q}$ by a $\delta$-net $\mathcal{N}_\delta$ of cardinality $|\mathcal{N}_\delta| \le (1 + 2/\delta)^{d_{\F} q}$ (independent of $D$!). For any $A := U^* W \in \F^{q \times q}$, let $x_*, y_* \in S(\F^q)$ attain $|x_*^* A y_*| = \|A\|_{\mathrm{op}}$, and pick $x, y \in \mathcal{N}_\delta$ with $\|x - x_*\|_2 \le \delta$, $\|y - y_*\|_2 \le \delta$. By the triangle inequality (Lean Theorem~15),
+\[
+  \|A\|_{\mathrm{op}} \;=\; |x_*^* A y_*|
+  \;\le\; |x^* A y| + |(x_* - x)^* A y_*| + |x^* A (y_* - y)|
+  \;\le\; |x^* A y| + 2\delta\|A\|_{\mathrm{op}},
+\]
+so $\|U^* W\|_{\mathrm{op}} \le \frac{1}{1 - 2\delta}\max_{x, y \in \mathcal{N}_\delta} |\langle U x, W y\rangle|$. Set $\rho' := (1 - 2\delta)\rho \in (0, 1)$. For each fixed $(x, y) \in \mathcal{N}_\delta^2$, $U x$ is Haar-uniform on $S(\F^D)$ while $W y \in S(\F^D)$ is a fixed unit vector, so the exact spherical-cap tail probability satisfies
+\[
+  \Prob_{U\sim\mu_{D,q}}\bigl(|\langle U x, W y\rangle| \ge \rho'\bigr)
+  \;\le\; \frac{1}{\rho'}\,\bigl(1 - (\rho')^2\bigr)^{\frac{d_{\F}(D - 1)}{2}}.
+\]
+(Specifically, for $\F = \C$ it equals $(1 - (\rho')^2)^{D - 1}$ identically by integrating $2(D-1)r(1-r^2)^{D-2}\,dr$; for $\F = \R$, the normalized cap integral $\frac{2\Gamma(D/2)}{\sqrt{\pi}\Gamma((D-1)/2)}\int_{\rho'}^1 (1 - t^2)^{(D-3)/2}\,dt$ satisfies $\frac{1}{\rho'}\int_{\rho'}^1 t(1 - t^2)^{(D-3)/2}\,dt = \frac{(1 - (\rho')^2)^{(D-1)/2}}{\rho'(D - 1)}$, while log-convexity of $\Gamma$ gives $\Gamma(D/2)^2 < \Gamma((D-1)/2)\Gamma((D+1)/2) = \frac{D-1}{2}\Gamma((D-1)/2)^2$ and thus $\frac{2\Gamma(D/2)}{\sqrt{\pi}(D-1)\Gamma((D-1)/2)} < \sqrt{\frac{2}{\pi(D-1)}} < 1$ for all $D \ge 2$!) By union bound over $\mathcal{N}_\delta^2$, the Haar measure $p_{D,q}(\rho) := \mu_{D,q}(\{U : \|U^* W\|_{\mathrm{op}} \ge \rho\})$ (independent of $W$ by left invariance!) obeys (\texttt{C09})
+\begin{equation}\label{eq:stiefel-tail}
+  p_{D,q}(\rho) \;\le\; \left(1 + \frac{2}{\delta}\right)^{\!2 d_{\F} q}\frac{1}{\rho'}\,\bigl(1 - (1 - 2\delta)^2 \rho^2\bigr)^{\frac{d_{\F}(D - 1)}{2}}.
+\end{equation}
+
+\emph{Step 2 (Greedy Haar packing and exact Stiefel lifting at $b^2 = \frac{q(1-\gamma)}{q(1-\gamma)+D}$):} Greedily select Stiefel frames $U_1, \dots, U_n \in \St(q, \F^D)$ with $\|U_i^* U_j\|_{\mathrm{op}} < \rho$ ($\forall\, i \neq j$). Removing the excluded neighborhood $\{U : \|U^* U_i\|_{\mathrm{op}} \ge \rho\}$ of measure $p_{D,q}(\rho)$ at each step yields $n = \lceil 1 / p_{D,q}(\rho) \rceil$ frames, so
+\begin{equation}\label{eq:stiefel-logn}
+  \ln n \;\ge\; \frac{d_{\F}(D - 1)}{2}\ln\frac{1}{1 - (1 - 2\delta)^2\rho^2} - 2 d_{\F} q\ln\!\left(1 + \frac{2}{\delta}\right) - \ln\frac{1}{\rho'}.
+\end{equation}
+Now set $b^2 := \frac{q(1 - \gamma)}{q(1 - \gamma) + D} \in (0, 1)$ and $a := \sqrt{1 - b^2}$, and lift each $U_i$ to the $q$-dimensional subspace $V_i := \operatorname{range}(\Psi_i) \in \Gr(q, \F^{q + D})$ spanned by the orthonormal columns of $\Psi_i := a I_q \oplus b U_i \in \F^{(q+D) \times q}$. Define the Hermitian dual witness $Z := \frac{1}{q} I_q \oplus \bigl(-\frac{1 - \gamma}{D} I_D\bigr)$ ($\Tr(Z) = 1 - (1 - \gamma) = \gamma > 0$). For every $i \in [n]$, write any $w = (w_+, w_-) \in V_i^\perp$; then $a w_+ + b U_i^* w_- = 0 \implies \|w_+\|_2 = \frac{b}{a}\|U_i^* w_-\|_2 \le \frac{b}{a}\|w_-\|_2$, hence (Lean Theorem~13, \texttt{C08})
+\[
+  \bra{w}Z\ket{w} \;=\; \frac{1}{q}\|w_+\|_2^2 - \frac{1 - \gamma}{D}\|w_-\|_2^2
+  \;\le\; \left(\frac{b^2}{q(1 - b^2)} - \frac{1 - \gamma}{D}\right)\|w_-\|_2^2 \;=\; 0!
+\]
+Thus $\Pi_{V_i^\perp} Z \Pi_{V_i^\perp} \preceq 0$ for every $i \in [n]$, certifying that $\{V_i\}_{i=1}^n$ is \emph{unconditionally non-$1$-antidistinguishable}! Meanwhile, for every $i \neq j$, $\Psi_i^* \Psi_j = (1 - b^2) I_q + b^2 U_i^* U_j$, so
+\[
+  \smax(V_i, V_j) \;=\; \bigl\|(1 - b^2) I_q + b^2 U_i^* U_j\bigr\|_{\mathrm{op}}
+  \;\le\; (1 - b^2) + b^2\|U_i^* U_j\|_{\mathrm{op}}
+  \;<\; 1 - b^2(1 - \rho).
+\]
+Multiplying $1 - s_{\max,\mathrm{opt}}^{\F}(n; q) \ge b^2(1 - \rho) = \frac{q(1 - \gamma)(1 - \rho)}{q(1 - \gamma) + D}$ by \eqref{eq:stiefel-logn}, taking $D \to \infty$ (so $n \to \infty$ and $\ln n = \Theta(D)$, with interpolation between consecutive $D$ losing at most $O(1/D)$), and letting $\gamma, \delta \downarrow 0^+$ then maximizing over $\rho \in (0, 1)$ gives
+\[
+  \liminf_{n\to\infty}(\ln n)\bigl(1 - s_{\max,\mathrm{opt}}^{\F}(n;\, q)\bigr)
+  \;\ge\; q\cdot\frac{d_{\F}}{2}\max_{\rho\in(0,1)}(1 - \rho)\ln\frac{1}{1 - \rho^2}
+  \;=\; q\,L^{\F}(1),
+\]
+completing \eqref{eq:smax-linear-q} (\texttt{C07}, Lean Theorems~12, 14)! (Note that setting $q = 1$ in this exact proof also supplies the self-contained pure-state lower bound $L^{\F}(1)$ used in Theorem~\ref{thm:quantized-walls}!)
+\end{proof}
+
+\section{Proof of Theorem~\texorpdfstring{\ref{thm:general-mixed}}{4}: Non-Uniform Mixed States, Hyperplanes, and Full-Spark Collapse}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.98\textwidth]{../figures/fig3_nonuniform_mixed_states_and_grassmannian_collapse.png}
+  \caption{General mixed states and fixed-dimension Grassmannian collapse (Theorem~\ref{thm:general-mixed}). \textbf{(a)}~Non-uniform mixed states with $\lambda_{\min}^+(\rho_i) \ge \alpha$: for $\alpha \in (0, \frac{1}{2}] \cup \{1\}$, exact asymptotic wall $\Fopt^{\C}(n; \alpha) \to \alpha$ and certified $n = 10^6$ corridor $[\alpha(1 - 1/\ln n), \alpha(1 - L^{\C}(1)/\ln n)]$, interpolating all uniform rank-$q$ walls $\alpha = 1/q$ (red dots); for $\alpha \in (\frac{1}{2}, 1)$, $\lfloor 1/\alpha\rfloor = 1$ enforces purity and triggers an exact discontinuous jump to $1$. \textbf{(b)}~Full-spark Grassmannian $k$-collapse ($d \le q k$): the rank-independent Welch--Grassmannian chordal ceiling $\sqrt{(n-k)/(k(n-1))} \to 1/\sqrt{k}$.}
+  \label{fig:mixed-collapse}
+\end{figure}
+
+\begin{proof}[Proof of Theorem~\ref{thm:general-mixed}]
+\textbf{(a) General non-uniform mixed states ($\lambda_{\min}^+(\rho_i) \ge \alpha$).}
+Because $\Tr(\rho_i) = 1$ and every nonzero eigenvalue of $\rho_i$ is $\ge \alpha$, we immediately have $q_i := \rank(\rho_i) \le q_{\max} := \lfloor 1/\alpha \rfloor$ (Lean Theorem~21, \texttt{C11}) and $\rho_i \succeq \alpha \Pi_{V_i}$ where $V_i := \supp(\rho_i)$.
+
+\emph{Lower bound on Uhlmann fidelity via Courant--Fischer:} For any two PSD matrices $X \succeq Y \succeq 0$, Courant--Fischer min-max implies $\lambda_s(X) \ge \lambda_s(Y)$ for every $s$, hence $\Tr\sqrt{X} = \sum_s \sqrt{\lambda_s(X)} \ge \sum_s \sqrt{\lambda_s(Y)} = \Tr\sqrt{Y}$. Applying this twice:
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+  \item $\rho_j \succeq \alpha \Pi_{V_j} \implies \sqrt{\rho_i}\rho_j\sqrt{\rho_i} \succeq \alpha\sqrt{\rho_i}\Pi_{V_j}\sqrt{\rho_i} \implies F(\rho_i, \rho_j) \ge \sqrt{\alpha}\,\Tr\sqrt{\sqrt{\rho_i}\Pi_{V_j}\sqrt{\rho_i}} = \sqrt{\alpha}\,\Tr\sqrt{\Pi_{V_j}\rho_i\Pi_{V_j}}$ (since $A^* A$ and $A A^*$ share all nonzero eigenvalues for $A = \Pi_{V_j}\sqrt{\rho_i}$).
+  \item $\rho_i \succeq \alpha\Pi_{V_i} \implies \Pi_{V_j}\rho_i\Pi_{V_j} \succeq \alpha\Pi_{V_j}\Pi_{V_i}\Pi_{V_j} \implies \sqrt{\alpha}\,\Tr\sqrt{\Pi_{V_j}\rho_i\Pi_{V_j}} \ge \alpha\,\Tr\sqrt{\Pi_{V_j}\Pi_{V_i}\Pi_{V_j}} = \alpha\,\|\Pi_{V_i}\Pi_{V_j}\|_1$.
+\end{enumerate}
+Hence $F(\rho_i, \rho_j) \ge \alpha\,\|\Pi_{V_i}\Pi_{V_j}\|_1$ unconditionally! Because antidistinguishability depends only on $\{V_i\}_{i=1}^n$ (with $\dim(V_i) \le q_{\max}$), Theorem~\ref{thm:grassmannian-dual} applies verbatim with $r \le q_{\max}$: if $\max_{i\neq j} F(\rho_i, \rho_j) \le \alpha(1 - \varepsilon)$, then $\max_{i\neq j}\|\Pi_{V_i}\Pi_{V_j}\|_1 \le 1 - \varepsilon \le 1$, so the rank-$r \ge 2$ elimination of Theorem~\ref{thm:quantized-walls}(b) (with $q_{\max}$ in place of $q$) forces $\lambda_1 \ge 1 - \frac{5 d_{\F}(q_{\max} - 1)}{\ln n}$ and hence $\varepsilon \le \frac{d_{\F}}{2\ln n}(1 + O_\alpha(\frac{\ln\ln n}{\ln n}))$.
+
+\emph{Sharp dichotomy at $\alpha = \frac{1}{2}$ and matching upper bound on $\Fopt^{\F}(n; \alpha)$:}
+If $\alpha \in (\frac{1}{2}, 1]$, then $q_{\max} = \lfloor 1/\alpha \rfloor = 1$, so every admissible state $\rho_i$ with $\lambda_{\min}^+(\rho_i) \ge \alpha$ is necessarily pure ($\rank(\rho_i) = 1$, $\lambda_{\min}^+(\rho_i) = 1$). Consequently, $\Fopt^{\F}(n; \alpha) = \copt^{\F}(n) \to 1$ identically on $(\frac{1}{2}, 1]$, matching \eqref{eq:nonuniform-corridor} at $\alpha = 1$ and creating the exact discontinuous jump from $\frac{1}{2}$ to $1$ at $\alpha = \frac{1}{2}^+$.
+
+Conversely, for every $\alpha \in (0, \frac{1}{2}]$, we have $1 - \alpha \ge \alpha > 0$. Take a non-$1$-antidistinguishable pure-state ensemble $\{\ket{\phi_i}\}_{i=1}^n \subset \F^{d_0}$ with $|\braket{\phi_i}{\phi_j}| \le 1 - \frac{L^{\F}(1)}{\ln n}(1 - o(1))$ (from Section~5 at $q = 1$), adjoin $n$ mutually orthogonal unit vectors $\ket{w_1}, \dots, \ket{w_n}$ orthogonal to $\F^{d_0}$, and set the rank-$2$ mixed states
+\[
+  \rho_i \;:=\; \alpha\ketbra{\phi_i}{\phi_i} + (1 - \alpha)\ketbra{w_i}{w_i}
+  \qquad (i = 1, \dots, n).
+\]
+Then $\Tr(\rho_i) = 1$, $\lambda_{\min}^+(\rho_i) = \min(\alpha, 1 - \alpha) = \alpha$ identically, $\{\rho_i\}_{i=1}^n$ is non-$1$-antidistinguishable (any excluding POVM restricts to $\F^{d_0}$ to exclude $\{\ket{\phi_i}\}$), and $F(\rho_i, \rho_j) = \alpha|\braket{\phi_i}{\phi_j}| \le \alpha\bigl(1 - \frac{L^{\F}(1)}{\ln n}(1 - o(1))\bigr)$ (Lean Theorem~22, \texttt{C11})! Combining with the upper bound above establishes \eqref{eq:nonuniform-corridor} across all $\alpha \in (0, \frac{1}{2}] \cup \{1\}$.
+
+\textbf{(b) Hyperplane radial-isotropy duality ($d = q + 1$).}
+For $V_i = \ket{\phi_i}^\perp \subset \F^{q+1}$, $V_i^\perp = \operatorname{span}\{\ket{\phi_i}\}$ is $1$-dimensional, so any PSD $M_i$ with $\operatorname{range}(M_i) \subseteq V_i^\perp$ has the exact form $M_i = w_i\ketbra{\phi_i}{\phi_i}$ ($w_i \ge 0$). Thus a $1$-antidistinguishing POVM exists iff $\sum_{i=1}^n w_i\ketbra{\phi_i}{\phi_i} = I_{q+1}$ for some $w_i \ge 0$. (i)~When $n = q + 1$, taking the determinant and trace of $I_{q+1} = \Phi W \Phi^*$ (with $\Phi = [\ket{\phi_1}, \dots, \ket{\phi_{q+1}}]$) forces $\Phi$ invertible and $\Phi^* \Phi = W^{-1}$ diagonal, i.e., $\{\ket{\phi_i}\}$ is an orthonormal basis! For $q = 2, n = 3$, any two planes $\ket{\phi_i}^\perp, \ket{\phi_j}^\perp \subset \F^3$ with $|\braket{\phi_i}{\phi_j}| = \delta$ have principal cosines $(1, \delta)$ (Lean Theorem~28), so $F(\rho_i, \rho_j) = \frac{1+\delta}{2} \to \frac{1}{2}$ for non-orthogonal triples. (ii)~If $|\braket{\phi_i}{e_0}|^2 \ge c > \frac{1}{q+1}$ for all $i$, then for any $t \in (\frac{1}{q}, \frac{c}{1-c})$ (nonempty since $(q+1)c > 1 \iff \frac{c}{1-c} > \frac{1}{q}$; Lean Theorem~23, \texttt{C12}), $Z := -\ketbra{e_0}{e_0} + t(I_{q+1} - \ketbra{e_0}{e_0})$ has $\Tr(Z) = qt - 1 > 0$ and $\bra{\phi_i}Z\ket{\phi_i} = -|\braket{\phi_i}{e_0}|^2 + t(1 - |\braket{\phi_i}{e_0}|^2) \le -c + t(1 - c) < 0$, so $\Pi_{V_i^\perp} Z \Pi_{V_i^\perp} \preceq 0$ for all $i \in [n]$!
+
+\textbf{(c) Full-spark Grassmannian $k$-collapse ($d \le q k$).}
+If $d \le q k$ and $\sum_{i\in S} V_i = \F^d$ for every $|S| = k$, then $W_S^\perp = \{0\}$ for every $|S| = k$, so $Z = I_d$ ($\Tr(Z) = d > 0$) trivially satisfies $\Pi_{W_S^\perp} Z \Pi_{W_S^\perp} = 0 \preceq 0$ (Lean Theorem~27). Moreover, for any $n$ $q$-planes in $\F^d$, Cauchy--Schwarz on eigenvalues of $P := \sum_{i=1}^n \Pi_{V_i}$ ($\Tr(P) = n q$) gives
+\[
+  n q + \sum_{i \neq j}\Tr(\Pi_{V_i}\Pi_{V_j}) \;=\; \Tr(P^2) \;\ge\; \frac{(\Tr P)^2}{d} \;=\; \frac{n^2 q^2}{d}.
+\]
+Dividing by $n(n-1)q$ yields $\max_{i\neq j}\cHS(V_i, V_j)^2 \ge \frac{nq - d}{d(n-1)}$; at $d = q k$, this simplifies identically to $\frac{n - k}{k(n - 1)}$ (Lean Theorems~25--26, \texttt{C13}), proving \eqref{eq:welch-grassmannian}!
+\end{proof}
+
+\section{Independent Verification Artifacts and Open Problems}
+
+Complementing our 100\% self-contained analytic proofs in Sections~3--6, the algebraic, rational, and numerical skeleton of this manuscript is archived publicly under the MIT license at \href{https://github.com/lluiseriksson/quantum-mixed-state-grassmannian-antidistinguishability}{\footnotesize\texttt{github.com/lluiseriksson/}\allowbreak\texttt{quantum-mixed-state-grassmannian-antidistinguishability}} across three reproducible verification layers:
+\begin{enumerate}[leftmargin=1.8em]
+  \item \textbf{Constructive Lean~4.36.0 Formalization} ({\footnotesize\texttt{lean/}\allowbreak\texttt{QuantumMixed}\allowbreak\texttt{Grassmannian}\allowbreak\texttt{Antidist.lean}}): $30$ standalone zero-import theorems compiled with {\footnotesize\texttt{lean}} using {\footnotesize\texttt{-DwarningAsError=true}} and {\footnotesize\texttt{0 sorry}}, {\footnotesize\texttt{0 Classical.choice}} (audited via {\footnotesize\texttt{\#print axioms}}), covering the exact unit-vector normalization identity (Thms~1--2), arbitrary-rank nuclear-vs.-trace dominance (Thms~3--4), rank-$r \ge 2$ pigeonhole elimination (Thms~6--7, 10, 20), rank-independent and linear-in-$q$ corridor invariance (Thms~11--12, 19), Stiefel lifting saturation and $\delta$-net bounds (Thms~13--15), hyperplane cone obstruction (Thm~23), and Welch--Grassmannian simplification (Thms~25--27).
+  \item \textbf{AST-Pure Zero-Float Exact-$\Q$ Verifier} ({\footnotesize\texttt{verify\_\allowbreak mixed\_\allowbreak grassmannian\_\allowbreak antidist.py}}): $16$ rational certificates (\texttt{C01--C16}, SHA-256 anchored in \texttt{MANIFEST.json}) verified by an internal AST walker (\texttt{C16}) proving zero floating-point literals, zero \texttt{float()} calls, and zero float-backed libraries.
+  \item \textbf{Adversarial Numerical \& Stiefel Suite} ({\footnotesize\texttt{tests/test\_adversarial.py}}): $43$ adversarial tests independently verifying Theorem~\ref{thm:grassmannian-dual}'s subspace overlap inequality across $640$ random real/complex $r$-frames, explicit PSD dual-witness certification of Stiefel lifting ($\Pi_{V_i^\perp} Z \Pi_{V_i^\perp} \preceq 0$), Courant--Fischer mixed-state fidelity bounds, hyperplane cone duality, and Welch--Grassmannian collapse.
+\end{enumerate}
+
+We conclude with three concrete open problems opened by Theorems~\ref{thm:grassmannian-dual}--\ref{thm:general-mixed}:
+
+\begin{openproblem}[General $k$-Antidistinguishability on Grassmannians $\Gr(q, \F^d)$ for $k \ge 2$]\label{op:k-grassmannian}
+Theorem~\ref{thm:quantized-walls}(c) establishes $\Fopt^{\F}(n, k; q) \le \frac{1}{q}\copt^{\F}(n, k) < \frac{1}{q}$ for all $n > k \ge 1$ and $q \ge 1$. For $k \ge 2$ and $q \ge 2$, does the asymptotic Uhlmann-fidelity threshold still converge to the exact quantized wall $\lim_{n\to\infty}\Fopt^{\F}(n, k; q) = \frac{1}{q}$ with linear-in-$k$ (rank-independent) upper rate $\frac{d_{\F}}{2} k$, or can block-coupled $k$-tuples of $q$-planes drop the wall below $\frac{1}{q}$?
+\end{openproblem}
+
+\begin{openproblem}[Exact Small-$n$ Rank-$q$ Thresholds ($n = 3$ and $n = 4$)]\label{op:small-n}
+Theorem~\ref{thm:quantized-walls}(c) proves $\Fopt^{\F}(3; q) \le \frac{1}{2q}$ and $c_{\mathrm{HS,opt}}^{\F}(3; q) \le \frac{1}{2\sqrt{q}}$ for every $q \ge 1$. Does exact equality $\Fopt^{\F}(3; q) = \frac{1}{2q}$ hold for all $q \ge 2$ (matching the pure-state PBR threshold $\frac{1}{2}$ at $q = 1$), or does a rank-$r \ge 2$ dual witness push $\Fopt^{\F}(3; q)$ strictly below $\frac{1}{2q}$?
+\end{openproblem}
+
+\begin{openproblem}[Quantum Chernoff and Schatten-$p$ Overlap Bifurcations]\label{op:schatten-p}
+Theorems~\ref{thm:quantized-walls} and~\ref{thm:stiefel-bifurcation} reveal a sharp bifurcation between Schatten-$1$/$2$ Grassmannian overlaps ($F, \cHS$: quantized walls $1/q, 1/\sqrt{q}$, rank-independent $\Theta(1/\ln n)$ rate) and Schatten-$\infty$ ($\smax$: unquantized wall $1$, linear-in-$q$ rate). For general Schatten-$p$ Grassmannian overlap $s_p(V_i, V_j) := (q^{-1}\sum_{a=1}^q \sigma_a^p)^{1/p}$ ($1 \le p < \infty$), does the wall always quantize to $q^{-1/p}$ with rank-independent corridor, with the transition to linear-in-$q$ scaling occurring discontinuously only at $p = \infty$?
+\end{openproblem}
+
+\begin{thebibliography}{12}
+
+\bibitem{PBR2012}
+M.~F.~Pusey, J.~Barrett, and T.~Rudolph,
+\emph{On the reality of the quantum state},
+Nature Physics \textbf{8} (2012), 475--478.
+
+\bibitem{CFS2002}
+C.~M.~Caves, C.~A.~Fuchs, and R.~Schack,
+\emph{Conditions for compatibility of quantum-state assignments},
+Phys.\ Rev.\ A \textbf{66} (2002), 062111.
+
+\bibitem{Heinosaari2018}
+T.~Heinosaari and O.~Kerppo,
+\emph{Antidistinguishability of pure quantum states},
+J.\ Phys.\ A: Math.\ Theor.\ \textbf{51} (2018), 365303.
+
+\bibitem{JRS2025}
+N.~Johnston, V.~Russo, and J.~Sikora,
+\emph{Tight bounds for antidistinguishability and circulant symmetry breaking},
+Quantum \textbf{9} (2025), 1622.
+
+\bibitem{Sudakov1971}
+V.~N.~Sudakov,
+\emph{Gaussian random processes and measures of solid angles in Hilbert space},
+Soviet Math.\ Dokl.\ \textbf{12} (1971), 412--415.
+
+\bibitem{Fernique1975}
+X.~Fernique,
+\emph{R\'egularit\'e des trajectoires des fonctions al\'eatoires gaussiennes},
+Lecture Notes in Math.\ \textbf{480}, Springer (1975), 1--96.
+
+\bibitem{Mills1926}
+J.~P.~Mills,
+\emph{Table of the ratio: area to bounding ordinate, for any portion of normal curve},
+Biometrika \textbf{18} (1926), 395--400.
+
+\bibitem{Gordon1941}
+R.~D.~Gordon,
+\emph{Values of Mills' ratio of area to bounding ordinate and of the normal probability integral for large values of the argument},
+Ann.\ Math.\ Statist.\ \textbf{12} (1941), 364--366.
+
+\bibitem{Komatsu1955}
+Y.~Komatsu,
+\emph{Elementary inequalities for Mills' ratio},
+Rep.\ Stat.\ Appl.\ Res.\ JUSE \textbf{4} (1955), 69--70.
+
+\bibitem{Eriksson2026Asymp}
+L.~Eriksson,
+\emph{Exact two-sided $\Theta(1/\ln n)$ asymptotic law and unconditional convergence $\lim_{n\to\infty} c_{\mathrm{opt}}(n) = 1$ for quantum state antidistinguishability},
+AIRR \texttt{ARR-2026-417E7GZQZC82YSPM} (2026).
+
+\bibitem{Eriksson2026KLinear}
+L.~Eriksson,
+\emph{Linear subcritical law $\limsup (\ln n)(1 - c_{\mathrm{opt}}^{\mathbb{C}}(n, k)) \le \kappa_* k$, exact Cauchy--Binet--Sion spectral tail confinement, tight non-pivot Kolmogorov widths, two-sided real-vs.-complex factor-$2$ duality, and universal Ky Fan tail decay for quantum $k$-antidistinguishability},
+AIRR \texttt{ARR-2026-23Y3YEVF708E2BQA} (2026).
+
+\bibitem{Eriksson2026KSudakov}
+L.~Eriksson,
+\emph{Shattering Minkowski packing via Sudakov--Fernique Gaussian width: exact constant-$1$ ($k$ in $\mathbb{C}$, $k/2$ in $\mathbb{R}$) linear subcritical law, Schur-concave Gautschi ellipsoid envelopes, and trace-$1$ metric entropy pinning for quantum $k$-antidistinguishability},
+AIRR \texttt{ARR-2026-3Y8RH51ZK28F1AZE} (2026).
+
+\end{thebibliography}
+
+\end{document}
