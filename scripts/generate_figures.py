@@ -60,7 +60,7 @@ def make_fig1() -> None:
 
     ax1.set_title(r"(a) Quantized Asymptotic Threshold Walls on $\mathrm{Gr}(q, \mathbb{F}^d)$")
     ax1.set_xlabel(r"State rank / subspace dimension $q$")
-    ax1.set_ylabel(r"Asymptotic threshold $\lim_{n\to\infty}$")
+    ax1.set_ylabel(r"Asymptotic threshold (as $n \to \infty$)")
     ax1.set_xlim(0.6, 12.4)
     ax1.set_ylim(0.0, 1.12)
     ax1.set_xticks(qs)
@@ -109,7 +109,7 @@ def make_fig2() -> None:
     ln_n = np.linspace(10.0, 180.0, 400)
     eta_fixed = 0.25
     colors = ["#2563eb", "#059669", "#d97706", "#dc2626"]
-    for q, col in zip([2, 3, 5, 10], colors):
+    for q, col in zip([2, 3, 4, 5], colors):
         lb = 2.0 - (4.0 * 2.0 * (q - 1)) / (eta_fixed * ln_n)
         ax1.plot(ln_n, lb, "-", color=col, lw=2.0, label=rf"$q = {q}$ ($\eta = 0.25$, $\mathbb{{C}}$)")
 
@@ -233,7 +233,7 @@ def make_fig3() -> None:
     for k, col, mk in [(1, "#dc2626", "o"), (2, "#2563eb", "s"), (3, "#059669", "D"), (5, "#d97706", "^")]:
         n_valid = ns[ns > k]
         w_bound = np.sqrt((n_valid - k) / (k * (n_valid - 1.0)))
-        ax2.plot(n_valid, w_bound, f"{mk}-", color=col, lw=1.9, ms=4.2, label=rf"$k = {k}$ ($d \leq {k}q$, limit $1/\sqrt{{{k}}}$)")
+        ax2.plot(n_valid, w_bound, f"{mk}-", color=col, lw=1.9, ms=4.2, label=rf"$k = {k}$ ($d \leq {k}q$, floor $\to 1/\sqrt{{{k}}}$)")
 
     ax2.annotate(
         r"Universal lower floor (rank-free!):" + "\n" + r"$c_{\mathrm{HS,opt}} \geq \sqrt{\frac{n-k}{k(n-1)}}$ ($d \leq qk$)",
